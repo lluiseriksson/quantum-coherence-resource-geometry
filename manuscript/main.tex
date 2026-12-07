@@ -1,0 +1,692 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{enumitem}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black,
+  pdftitle={Exact Quantum Coherence Resource-Theory Geometry},
+  pdfauthor={Lluis Eriksson}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\off}{\operatorname{off}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\renewcommand{\UrlFont}{\small\ttfamily}
+\DeclareUrlCommand{\code}{}
+
+\title{\textbf{Exact Quantum Coherence Resource-Theory Geometry:}\\
+Conference-Matrix $\mathrm{MIO}/\mathrm{DIO}$ $\ell_1$-Amplification Laws, Real-vs.-Complex Separations, $1$-vs.-$0$ $\mathrm{DIO}/\mathrm{SIO}$ Distillation Gaps, Robustness Ceilings, and Correlated Coherence-Catalysis Floors}
+
+\author{Lluis Eriksson\\
+\small Independent Researcher, \"Ostersund, Sweden\\
+\small \texttt{editor@airr.science}}
+
+\date{December 7, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In the resource theory of quantum coherence, free operations form the strict hierarchy $\mathrm{SIO} \subsetneq \mathrm{DIO} \subsetneq \mathrm{MIO}$ (with $\mathrm{SIO} \subsetneq \mathrm{IO} \subsetneq \mathrm{MIO}$), yet sharp non-asymptotic closed laws quantifying the worst-case non-monotonicity of $\ell_1$-coherence under $\mathrm{MIO}/\mathrm{DIO}$, real-versus-complex channel separations, one-shot $\mathrm{DIO}/\mathrm{MIO}$-versus-$\mathrm{SIO}$ distillation gaps, catalytic probabilistic conversion under selective $\mathrm{MIO}$, and residual correlations in correlated coherence catalysis remain incomplete. We establish five unified, non-asymptotic structural theorems valid across all system dimensions $d \ge 2$ and catalyst dimensions $k \ge 1$. First, via Choi-block reduction and variance-coupled Cauchy--Schwarz duality, we prove the universal $\ell_1$-coherence amplification law $C_{\ell_1}(\Lambda(\rho)) \le \sqrt{d - 1}\, C_{\ell_1}(\rho)$ for every input dimension $d_1 \ge 2$, every (pure or mixed) state $\rho \in \mathcal{D}(\CC^{d_1})$, and every $\Lambda \in \mathrm{MIO}(\CC^{d_1} \to \CC^d)$ (sharp with exact equality for every even $d$ admitting a Hermitian conference matrix), tightened to the odd-parity ceiling $\frac{d - 1}{\sqrt{d}}$ for all odd $d \ge 3$ under $\mathrm{DIO}$ and unconditionally under general $\mathrm{MIO}$ at $d \in \{3, 5\}$ via exact negative-discriminant SOS variance bounds (attained by Paley conference matrices: $\frac{2}{\sqrt{3}}$ at $d = 3$, $\frac{4}{\sqrt{5}}$ at $d = 5$); we simultaneously establish a sharp real-versus-complex separation in $d = 3$ (real $\mathrm{MIO}_{\RR}$ never amplifies $C_{\ell_1}$, ceiling $1 < \frac{2}{\sqrt{3}}$), a three-tier separation in $d = 4$ attaining the exact golden ratio $\varphi = \frac{1 + \sqrt{5}}{2}$ under real $\mathrm{MIO}_{\RR}$ ($\sqrt{2} < \varphi < \sqrt{3}$), and real-complex collapse at $d \in \{5, 6\}$ (Theorem~\ref{thm:mio-l1-amp}). Second, we prove a unified five-term coherence chain $\frac{C_{\ell_1}(\rho)}{2(d - 1)} \le F_{\mathrm{SIO}}(\rho, 2) - \frac{1}{2} \le F_{\mathrm{MIO}}(\rho, 2) - \frac{1}{2} \le C_{\mathrm{tr}}(\rho) \le \frac{C_{\ell_1}(\rho)}{2}$ alongside $\frac{C_{\ell_1}(\rho)}{d - 1} \le C_R(\rho) \le C_{\ell_1}(\rho)$, showing exact all-$d$ saturation on the anti-coherent projector $\rho_\perp = \frac{1}{d - 1}(I_d - \ket{+_d}\bra{+_d})$ and an exact $(d - 1)$-fold robustness slope kink across $p = 0$ on isotropic states (Theorem~\ref{thm:coherence-chain}). Third, we derive the exact factor-width-$2$ dual for $F_{\mathrm{SIO}}(\rho, 2)$ and prove that even-$d$ Hermitian conference mixed states $\rho_K = \frac{1}{d}(I_d + K)$ achieve exact $1$-versus-$0$ probabilistic distillation separation ($P_{\max}^{\mathrm{DIO}}(\rho_K \to \ket{\Phi_2}) = F_{\mathrm{DIO}}(\rho_K, 2) = 1$ versus $P_{\max}^{\mathrm{SIO}}(\rho_K \to \ket{\Phi_2}) = 0$) with asymptotically maximal fidelity gap $\frac{1}{2} - \frac{1}{2\sqrt{d - 1}} \to \frac{1}{2}$ and exact parity advantage ratios (Theorem~\ref{thm:dio-sio-gap}). Fourth, for selective-$\mathrm{MIO}$ ($\mathrm{sMIO}$) probabilistic conversion, we prove the tight single-copy ceiling $P_{\max}^{\mathrm{sMIO}}(\rho \to \tau) \le \min(1, C_R(\rho)/C_R(\tau))$, the catalyst-dependent ceiling $\frac{(1 + C_R(\rho))(1 + C_R(\sigma_C)) - 1}{(1 + C_R(\tau))(1 + C_R(\sigma_C)) - 1} < \frac{1 + C_R(\rho)}{1 + C_R(\tau)}$, and exact all-$(d, m, k)$ catalytic attainment on $\rho_\perp \otimes \ket{\Phi_k} \to \ket{\Phi_m} \otimes \ket{\Phi_k}$ yielding unbounded $\frac{d}{2}\times$ amplification as $d \to \infty$ (Theorem~\ref{thm:smio-prob}). Fifth, for CPTP correlated coherence catalysis under $\mathrm{MIO}$ when $C_R(\rho) < C_R(\tau)$, we prove the mandatory cost $C_{\max}(\sigma_C) \ge C_{\max}(\tau) - C_{\max}(\rho)$, universal witness and $4$-block Hadamard-pinched correlation floors (saturated identically at $\frac{1}{8}$ across all even $k = 2m$ and multi-index $|I^*| = 2$ by explicit Hadamard-diagonal $\mathrm{DIO}$ channels), and a $k$-independent incoherent-catalyst error floor (Theorem~\ref{thm:correlated-coherence}). Twenty-six cleared-denominator algebraic, SOS, majorization, and positivity certificates are formally proved in standalone zero-Mathlib Lean~4.36.0 (zero \texttt{sorry}) alongside an AST-audited zero-float SymPy suite.
+\end{abstract}
+
+\section{Introduction and Coherence Resource-Theory Framework}\label{sec:intro}
+
+Fix an orthonormal reference (incoherent) basis $\{\ket{1}, \dots, \ket{d}\}$ of $\CC^d$ ($d \ge 2$), and denote by $\mathcal{D}(\CC^d)$ the set of density matrices and by $\mathcal{I}_d := \{\delta \in \mathcal{D}(\CC^d) : \delta = \Delta(\delta)\}$ the polytope of incoherent (diagonal) states, where $\Delta(X) := \sum_{i=1}^d \bra{i}X\ket{i}\ket{i}\bra{i}$ is the complete dephasing channel~\cite{Aberg2006,Baumgratz2014,Streltsov2017,ChitambarGour2019}. Denote the maximally coherent pure state of dimension $m \ge 2$ by $\ket{\Phi_m} := \frac{1}{\sqrt{m}}\sum_{j=1}^m \ket{j}$ (also written $\ket{+_d}$ when $m = d$). Three fundamental quantitative coherence measures on $\rho \in \mathcal{D}(\CC^d)$ are the $\ell_1$-norm of coherence~\cite{Baumgratz2014}, the trace-distance coherence~\cite{Rana2016,Streltsov2017}, and the generalized robustness of coherence~\cite{Napoli2016,Piani2016}:
+\begin{equation}\label{eq:coherence-measures}
+C_{\ell_1}(\rho) := \sum_{a \neq b} |\rho_{ab}|,\;\;
+C_{\mathrm{tr}}(\rho) := \min_{\delta \in \mathcal{I}_d} \tfrac{1}{2}\|\rho - \delta\|_1,\;\;
+C_R(\rho) := \min\!\left\{s \ge 0 : \frac{\rho + s\omega}{1 + s} \in \mathcal{I}_d,\; \omega \in \mathcal{D}(\CC^d)\right\},
+\end{equation}
+together with the max-coherence $C_{\max}(\rho) := \log_2\bigl(1 + C_R(\rho)\bigr)$~\cite{Bu2017MaxCoh}. Equivalently, by semidefinite duality~\cite{Napoli2016,Piani2016},
+\begin{equation}\label{eq:cr-dual}
+1 + C_R(\rho)
+\;=\; \min\!\bigl\{\lambda \ge 1 : \rho \preceq \lambda \delta,\; \delta \in \mathcal{I}_d\bigr\}
+\;=\; \max\!\bigl\{\Tr(W \rho) : W \succeq 0,\; \Delta(W) \preceq I_d\bigr\},
+\end{equation}
+which is strictly multiplicative under tensor products: $1 + C_R(\rho \otimes \sigma) = (1 + C_R(\rho))(1 + C_R(\sigma))$~\cite{Zhu2017,Regula2018}.
+
+Across the resource theory of coherence, physically and axiomatically motivated classes of free CPTP channels $\Lambda : \mathcal{L}(\CC^{d_1}) \to \mathcal{L}(\CC^{d_2})$ obey the strict inclusions $\mathrm{SIO} \subsetneq \mathrm{DIO} \subsetneq \mathrm{MIO}$ and $\mathrm{SIO} \subsetneq \mathrm{IO} \subsetneq \mathrm{MIO}$~\cite{Baumgratz2014,ChitambarGour2016PRL,ChitambarGour2016PRA,Yadin2016,WinterYang2016}:
+\begin{itemize}
+\item \emph{Maximally Incoherent Operations} ($\mathrm{MIO}$)~\cite{Aberg2006}: $\Lambda(\mathcal{I}_{d_1}) \subseteq \mathcal{I}_{d_2}$, equivalently in the Choi representation $J_\Lambda = \sum_{i, j=1}^{d_1} \ket{i}\bra{j} \otimes J_{ij} \succeq 0$ ($\Tr(J_{ij}) = \delta_{ij}$), every diagonal block $J_{ii} = \Lambda(\ket{i}\bra{i})$ is diagonal.
+\item \emph{Dephasing-Covariant Incoherent Operations} ($\mathrm{DIO}$)~\cite{ChitambarGour2016PRL,MarvianSpekkens2016}: $\Delta \circ \Lambda = \Lambda \circ \Delta$, equivalently $J_\Lambda \in \mathrm{MIO}$ and $\Delta(J_{ij}) = 0$ for every $i \neq j$.
+\item \emph{Incoherent} ($\mathrm{IO}$) and \emph{Strictly Incoherent Operations} ($\mathrm{SIO}$)~\cite{Baumgratz2014,WinterYang2016,Yadin2016}: Kraus representations $\{K_\mu\}$ with $\sum_\mu K_\mu^\dagger K_\mu = I_{d_1}$ such that $K_\mu \mathcal{I}_{d_1} K_\mu^\dagger \subseteq \RR_+ \mathcal{I}_{d_2}$ (at most one nonzero entry per column of $K_\mu$ for $\mathrm{IO}$, and at most one nonzero entry per row and column for $\mathrm{SIO}$).
+\end{itemize}
+One-shot coherence distillation fidelity to $\ket{\Phi_m}$ under class $\mathcal{O} \in \{\mathrm{SIO}, \mathrm{IO}, \mathrm{DIO}, \mathrm{MIO}\}$ is defined by $F_{\mathcal{O}}(\rho, m) := \max_{\Lambda \in \mathcal{O}} \bra{\Phi_m}\Lambda(\rho)\ket{\Phi_m}$; Regula, Fang, Wang, and Adesso~\cite{Regula2018} proved $F_{\mathrm{MIO}}(\rho, m) = F_{\mathrm{DIO}}(\rho, m) = \max\{\Tr(W \rho) : 0 \preceq W \preceq I_d,\; \Delta(W) = \frac{1}{m} I_d\}$. Meanwhile, although $C_{\ell_1}$ is a faithful monotone under $\mathrm{SIO}$ and $\mathrm{IO}$, Bu and Swati~\cite{BuSwati2017} demonstrated that $\mathrm{MIO}$ can strictly increase $C_{\ell_1}$ in $d \ge 3$, while Lami, Regula, and Adesso~\cite{LamiRegulaAdesso2019,Lami2019} established generic bound coherence under $\mathrm{SIO}$. Yet sharp, closed-form all-$d$ ceilings for $\mathrm{MIO}/\mathrm{DIO}$ $\ell_1$-amplification, exact real-versus-complex channel separations, explicit maximal one-shot $\mathrm{DIO}/\mathrm{MIO}$-vs.-$\mathrm{SIO}$ distillation gaps, exact catalytic probabilistic conversion under selective $\mathrm{MIO}$, and non-asymptotic correlated coherence-catalysis floors have remained open. We establish all five laws in closed form (Table~\ref{tab:summary}).
+
+\begin{table}[htbp]
+\centering
+\caption{Summary of the five exact non-asymptotic structural theorems established in Sections~\ref{sec:mio-l1-amp}--\ref{sec:correlated-coherence}.}
+\label{tab:summary}
+\footnotesize
+\renewcommand{\arraystretch}{1.28}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.65cm}>{\raggedright\arraybackslash}p{5.55cm}>{\raggedright\arraybackslash}p{3.00cm}>{\raggedright\arraybackslash}p{3.35cm}@{}}
+\toprule
+\textbf{Result / Regime} & \textbf{Exact Closed Law} & \textbf{Key Geometric Feature} & \textbf{Proof Mechanism} \\
+\midrule
+\textbf{Thm.~\ref{thm:mio-l1-amp}} All-$d$ $\mathrm{MIO}/\mathrm{DIO}$ $\ell_1$-amplification & $\frac{C_{\ell_1}(\Lambda(\rho))}{C_{\ell_1}(\rho)} \le \sqrt{d - 1}$ (even $d$ sharp); odd $d$ $\mathrm{DIO}$ \& $d\in\{3,5\}$ $\mathrm{MIO}$: $\le \frac{d - 1}{\sqrt{d}}$ & $d=3$: $\mathrm{MIO}_{\RR}=1 < \frac{2}{\sqrt{3}}$;\newline $d=4$: $\sqrt{2} < \varphi < \sqrt{3}$;\newline $d=5,6$: real = complex & Choi-block reduction + SOS variance bounds + Paley conference matrices \\
+\textbf{Thm.~\ref{thm:coherence-chain}} Five-term coherence chain & $\frac{C_{\ell_1}}{2(d-1)} \le F_{\mathrm{SIO}} - \frac{1}{2} \le F_{\mathrm{MIO}} - \frac{1}{2} \le C_{\mathrm{tr}} \le \frac{C_{\ell_1}}{2}$;\newline $\frac{C_{\ell_1}}{d - 1} \le C_R \le C_{\ell_1}$ & All-$d$ saturation on $\rho_\perp$; exact $(d-1)$-fold $C_R$ slope kink on $\rho_p$ & Variational trace-norm duality + primal/dual SDP witnesses \\
+\textbf{Thm.~\ref{thm:dio-sio-gap}} $\mathrm{DIO}/\mathrm{MIO}$-vs.-$\mathrm{SIO}$ distillation gap & $F_{\mathrm{SIO}}(\rho, 2) = \frac{1}{2} + \max \sum_{a \neq b} |\rho_{ab}|\sqrt{w_{ab} w_{ba}}$;\newline $\rho_K$ (even $d$): $F_{\mathrm{DIO}} = P_{\max}^{\mathrm{DIO}} = 1$ vs.\ $P_{\max}^{\mathrm{SIO}} = 0$ & Gap $\frac{1}{2} - \frac{1}{2\sqrt{d-1}} \to \frac{1}{2}$; ratio $\sqrt{d-1}$ (even) / $\frac{d-1}{\sqrt{d}}$ (odd) & Factor-width-$2$ $\mathrm{SIO}$ dual + $2\times 2$ positive minors \\
+\textbf{Thm.~\ref{thm:smio-prob}} Selective-$\mathrm{MIO}$ probabilistic catalysis & $P_{\max}^{\mathrm{sMIO}}(\rho \to \tau) \le \frac{C_R(\rho)}{C_R(\tau)}$;\newline $P_c^{\mathrm{sMIO}} \le \frac{(1+C_R(\rho))(1+C_R(\sigma_C)) - 1}{(1+C_R(\tau))(1+C_R(\sigma_C)) - 1} < \frac{1+C_R(\rho)}{1+C_R(\tau)}$ & Exact all-$(d, m, k)$ attainment on $\rho_\perp \otimes \ket{\Phi_k}$; boost $\to \frac{d}{2}\times$ & Robustness convexity + explicit projective $\mathrm{sMIO}$ instruments \\
+\textbf{Thm.~\ref{thm:correlated-coherence}} Correlated coherence catalysis & $C_{\max}(\sigma_C) \ge C_{\max}(\tau) - C_{\max}(\rho)$;\newline Hadamard-diagonal: $\|\Delta\|_1 \ge \frac{4|I^*||J^*|}{dk}\Delta C_R (1 + C_R(\sigma_C))$ & Universal $4\delta$ floor (sat.\ $\frac{1}{8}$ for all even $k$ \& $|I^*|=2$); bath error $\ge 2\Delta F_{\mathrm{MIO}}$ & $4$-block Hadamard pinching + doubly-stochastic $\mathrm{DIO}$ channels \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{All-\texorpdfstring{$d$}{d} \texorpdfstring{$\mathrm{MIO}/\mathrm{DIO}$}{MIO/DIO} \texorpdfstring{$\ell_1$}{l1}-Amplification Laws and Real-vs.-Complex Separations}\label{sec:mio-l1-amp}
+
+A remarkable structural property of $\mathrm{MIO}$ is that the worst-case $\ell_1$-coherence amplification factor $\sup_{\rho \notin \mathcal{I}_{d_1}} C_{\ell_1}(\Lambda(\rho))/C_{\ell_1}(\rho)$ is completely independent of both the input dimension $d_1 \ge 2$ and the mixedness of $\rho$, reducing identically to a single $2 \times 2$ Choi-block optimization controlled by the output dimension $d$ and by the existence of real or complex Hermitian conference matrices~\cite{Paley1933,Belevitch1950}. Recall that a \emph{Hermitian conference matrix} of order $d$ is a $d \times d$ Hermitian matrix $C_d$ with zero diagonal, unimodular off-diagonal entries ($|(C_d)_{ab}| = 1$ for all $a \neq b$), and $C_d^2 = (d - 1) I_d$ (so $K_d := C_d / \sqrt{d - 1}$ is Hermitian, involutory $K_d^2 = I_d$, and zero-diagonal). For odd prime powers $q$, Paley's quadratic-character construction~\cite{Paley1933} yields a zero-diagonal Hermitian matrix $C_q$ with unimodular off-diagonal entries and spectrum $\{+\sqrt{q}\,(\text{mult.\ }\frac{q-1}{2}),\; 0,\; -\sqrt{q}\,(\text{mult.\ }\frac{q-1}{2})\}$ (purely real symmetric for $q \equiv 1 \pmod 4$, e.g.\ $q = 5$; purely imaginary skew-Hermitian multiplied by $i$ for $q \equiv 3 \pmod 4$, e.g.\ $q = 3, 7$), as well as real symmetric conference matrices of order $d = q + 1 \equiv 2 \pmod 4$ (e.g.\ $d = 6$) and complex Hermitian conference matrices $i C_d^{\mathrm{skew}}$ for every skew-Hadamard order $d \equiv 0 \pmod 4$ (e.g.\ $d = 4, 8, 12$).
+
+\begin{theorem}[Universal All-$d$ $\mathrm{MIO}/\mathrm{DIO}$ $\ell_1$-Amplification Law and Real-vs.-Complex Hierarchy]\label{thm:mio-l1-amp}\leavevmode
+\begin{enumerate}
+\item[(a)] \textbf{Exact Choi-Block Reduction and All-$d$ Parity Ceilings:} For every input dimension $d_1 \ge 2$, every output dimension $d \ge 2$, every state $\rho \in \mathcal{D}(\CC^{d_1})$, and every channel $\Lambda \in \mathrm{MIO}(\CC^{d_1} \to \CC^d)$,
+\begin{equation}\label{eq:mio-even-ceiling}
+C_{\ell_1}\bigl(\Lambda(\rho)\bigr) \;\le\; \sqrt{d - 1}\; C_{\ell_1}(\rho),
+\end{equation}
+attained with exact equality (already under $\mathrm{DIO}$ from the qubit state $\ket{\Phi_2}$) for every even $d$ admitting a Hermitian conference matrix $C_d$ (explicitly $d = 2, 4, 6, 8, \dots$). Moreover, for every odd $d \ge 3$ and every $\Lambda \in \mathrm{DIO}(\CC^{d_1} \to \CC^d)$---and unconditionally for every $\Lambda \in \mathrm{MIO}(\CC^{d_1} \to \CC^d)$ at $d \in \{3, 5\}$---the ceiling tightens strictly to
+\begin{equation}\label{eq:dio-odd-ceiling}
+C_{\ell_1}\bigl(\Lambda(\rho)\bigr) \;\le\; \frac{d - 1}{\sqrt{d}}\; C_{\ell_1}(\rho),
+\end{equation}
+attained with exact equality by Paley conference channels at every odd prime power $d = q$ (explicitly $\frac{2}{\sqrt{3}}$ at $d = 3$, $\frac{4}{\sqrt{5}}$ at $d = 5$, $\frac{6}{\sqrt{7}}$ at $d = 7$).
+\item[(b)] \textbf{Real-vs.-Complex Separations and the $d = 4$ Golden-Ratio Hierarchy:} Restricting to real-valued channels $\mathrm{DIO}_{\RR} \subset \mathrm{MIO}_{\RR}$ (real Choi matrices $J_\Lambda \in \RR^{d_1 d \times d_1 d}$):
+\begin{itemize}
+\item \emph{Exact $d = 3$ Real No-Go:} Every real channel $\Lambda \in \mathrm{MIO}_{\RR}(\CC^{d_1} \to \CC^3)$ obeys $C_{\ell_1}(\Lambda(\rho)) \le C_{\ell_1}(\rho)$ for every $\rho \in \mathcal{D}(\CC^{d_1})$ (exact ceiling $1 < \frac{2}{\sqrt{3}}$): violating $C_{\ell_1}$ in $d = 3$ strictly requires complex phases.
+\item \emph{Exact $d = 4$ Three-Tier Hierarchy:} Real $\mathrm{DIO}_{\RR}$ achieves amplification $\sqrt{2}$ (exact ceiling among all zero-diagonal real involutory Choi blocks $K^2 = I_4$), real $\mathrm{MIO}_{\RR}$ strictly surpasses $\sqrt{2}$ by achieving the \emph{exact golden ratio} $\varphi := \frac{1 + \sqrt{5}}{2}$ via an explicit traceless real involutory block $K_4^{\mathrm{MIO}}$, and complex $\mathrm{DIO}_{\CC} = \mathrm{MIO}_{\CC}$ attains $\sqrt{3}$:
+\begin{equation}\label{eq:d4-three-tier}
+\sqrt{2} \;\;<\;\; \varphi = \frac{1 + \sqrt{5}}{2} \;\;<\;\; \sqrt{3}.
+\end{equation}
+\item \emph{Exact Real-Complex Collapse at $d \in \{5, 6\}$:} Real symmetric Paley conference matrices $C_5$ and $C_6$ attain the full complex ceilings $\frac{4}{\sqrt{5}}$ ($d = 5$) and $\sqrt{5}$ ($d = 6$) already inside $\mathrm{DIO}_{\RR}$.
+\end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Part (a).} Let $J_\Lambda = \sum_{i, j=1}^{d_1} \ket{i}\bra{j} \otimes J_{ij} \succeq 0$ be the Choi matrix of $\Lambda \in \mathrm{MIO}(\CC^{d_1} \to \CC^d)$, so each $J_{ii} \in \mathcal{I}_d$ is diagonal with $\Tr(J_{ii}) = 1$, $\Tr(J_{ij}) = 0$ for $i \neq j$, and $J_{ji} = J_{ij}^\dagger$. Decompose $\rho = \Delta(\rho) + \sum_{1 \le i < j \le d_1} (\rho_{ij}\ket{i}\bra{j} + \overline{\rho_{ij}}\ket{j}\bra{i})$. Because $\Lambda(\Delta(\rho)) = \sum_i \rho_{ii} J_{ii}$ is diagonal, its off-diagonal part vanishes identically. Writing $\rho_{ij} = |\rho_{ij}| e^{i\phi_{ij}}$ and $H_{ij} := \frac{1}{2}(e^{i\phi_{ij}} J_{ij} + e^{-i\phi_{ij}} J_{ij}^\dagger) = H_{ij}^\dagger$, the triangle inequality yields
+\begin{equation}\label{eq:choi-reduction}
+C_{\ell_1}\bigl(\Lambda(\rho)\bigr)
+= \bigl\|\off\bigl(\Lambda(\rho)\bigr)\bigr\|_{\ell_1}
+\;\le\; \sum_{1 \le i < j \le d_1} 2|\rho_{ij}|\,\bigl\|\off(H_{ij})\bigr\|_{\ell_1}
+\;\le\; C_{\ell_1}(\rho)\,\max_{i < j} \bigl\|\off(H_{ij})\bigr\|_{\ell_1}.
+\end{equation}
+Fix any pair $i < j$ and drop subscripts, setting $D_1 := J_{ii}$, $D_2 := J_{jj}$, $B := e^{i\phi_{ij}} J_{ij}$, and $H := \frac{1}{2}(B + B^\dagger)$. Since the $2d \times 2d$ principal submatrix $\bigl(\begin{smallmatrix} D_1 & B \\ B^\dagger & D_2 \end{smallmatrix}\bigr)$ is positive semidefinite, conjugating by $(I_d, \pm I_d)$ gives $D_1 + D_2 \pm (B + B^\dagger) \succeq 0$, i.e.
+\begin{equation}\label{eq:sandwich}
+-M \;\preceq\; H \;\preceq\; M, \qquad M := \frac{D_1 + D_2}{2} = \diag(m_1, \dots, m_d), \qquad m \in \Delta_d,
+\end{equation}
+with $\Tr(H) = \operatorname{Re}(e^{i\phi_{ij}}\Tr(J_{ij})) = 0$ (and $\Delta(H) = 0$ when $\Lambda \in \mathrm{DIO}$). Restricting to $S := \supp(m)$ of size $r := |S| \le d$ (entries outside $S$ vanish by~\eqref{eq:sandwich}), define the $r \times r$ Hermitian matrix $\widetilde{H} := M_S^{-1/2} H_S M_S^{-1/2}$, which obeys $-I_r \preceq \widetilde{H} \preceq I_r$ ($\|\widetilde{H}\|_\infty \le 1$) and $\sum_{a \in S} m_a \widetilde{H}_{aa} = \Tr(H) = 0$. By Cauchy--Schwarz,
+\begin{equation}\label{eq:cs-product}
+\bigl\|\off(H)\bigr\|_{\ell_1}^2
+= \left(\sum_{\substack{a, b \in S\\ a \neq b}} \sqrt{m_a m_b}\,|\widetilde{H}_{ab}|\right)^2
+\;\le\; \left(1 - \sum_{a \in S} m_a^2\right)\!\left(\|\widetilde{H}\|_F^2 - \sum_{a \in S} \widetilde{H}_{aa}^2\right).
+\end{equation}
+Since $\sum_{a \in S} m_a^2 \ge \frac{1}{r} \ge \frac{1}{d}$ and $\|\widetilde{H}\|_F^2 \le r\|\widetilde{H}\|_\infty^2 \le d$,~\eqref{eq:cs-product} immediately yields $\|\off(H)\|_{\ell_1}^2 \le (1 - \frac{1}{d}) d = d - 1$, proving~\eqref{eq:mio-even-ceiling}.
+
+Now suppose $d \ge 3$ is odd. If $\Lambda \in \mathrm{DIO}$, then $\widetilde{H}_{aa} = 0$ for all $a \in S$, so $\Tr(\widetilde{H}) = 0$. Maximizing the convex function $\sum_{k=1}^r \lambda_k^2$ over the polytope $\{|\lambda_k| \le 1,\; \sum_{k=1}^r \lambda_k = 0\}$ attains its maximum at a vertex: if $r$ is odd (in particular $r = d$), the optimal spectrum is $(+1, \dots, +1, 0, -1, \dots, -1)$ giving $\|\widetilde{H}\|_F^2 \le r - 1 \le d - 1$; if $r$ is even, $r \le d - 1$ gives $\|\widetilde{H}\|_F^2 \le r \le d - 1$. In both cases~\eqref{eq:cs-product} yields $\|\off(H)\|_{\ell_1}^2 \le (1 - \frac{1}{d})(d - 1) = \frac{(d - 1)^2}{d}$, proving~\eqref{eq:dio-odd-ceiling} for all odd-$d$ $\mathrm{DIO}$.
+
+For general $\mathrm{MIO}$ at $d \in \{3, 5\}$: if $r \le d - 1$, then~\eqref{eq:cs-product} already gives $(1 - \frac{1}{r}) r = r - 1 \le d - 2 < \frac{(d - 1)^2}{d}$. Assume $r = d$, and set $h_a := \widetilde{H}_{aa} \in [-1, 1]$, $t := |\sum_{a=1}^d h_a| \in [0, d]$, $x := \sum_{a=1}^d m_a^2 - \frac{1}{d} \in [0, \frac{d - 1}{d}]$, and $y := \sum_{a=1}^d h_a^2 - \frac{t^2}{d} \ge 0$. If $x = 0$ ($m_a = \frac{1}{d}$), then $\sum m_a h_a = 0 \implies t = 0 \implies \Tr(\widetilde{H}) = 0 \implies \|\widetilde{H}\|_F^2 \le d - 1$, giving $\frac{(d - 1)^2}{d}$. If $x > 0$, Cauchy--Schwarz on $\sum_{a=1}^d (m_a - \frac{1}{d})(h_a - \frac{t}{d}) = -\frac{t}{d}$ (after flipping $\widetilde{H} \mapsto -\widetilde{H}$ if needed so $\sum h_a = t$) yields $x y \ge \frac{t^2}{d^2}$, i.e.\ $y \ge \frac{t^2}{d^2 x}$.
+\begin{itemize}
+\item If $t \in [0, 1]$, the convex maximum of $\sum \lambda_k^2$ under $|\lambda_k| \le 1$, $\sum \lambda_k = t$ is $(d - 1) + t^2$, so~\eqref{eq:cs-product} is bounded by $F(x, t) := (\frac{d - 1}{d} - x)\bigl((d - 1) + \frac{d - 1}{d} t^2 - \frac{t^2}{d^2 x}\bigr)$, which is affine in $t^2 \in [0, 1]$: at $t = 0$ it equals $\frac{(d - 1)^2}{d} - (d - 1)x \le \frac{(d - 1)^2}{d}$; at $t = 1$, clearing denominators gives
+\[
+d^3 x\left(\frac{(d - 1)^2}{d} - F(x, 1)\right)
+= \begin{cases}
+72 x^2 - 15 x + 2 = \frac{1}{32}\bigl[(48 x - 5)^2 + 39\bigr] > 0, & d = 3,\\[4pt]
+600 x^2 - 85 x + 4 = \frac{1}{96}\bigl[(240 x - 17)^2 + 95\bigr] > 0, & d = 5.
+\end{cases}
+\]
+\item If $t \in [1, d]$, using $\|\widetilde{H}\|_F^2 \le d$ and $\sum h_a^2 \ge \frac{t^2}{d} + \frac{t^2}{d^2 x}$ gives a bound strictly decreasing in $t \ge 1$ whose worst case $t = 1$ coincides identically with $F(x, 1) < \frac{(d - 1)^2}{d}$.
+\end{itemize}
+Thus~\eqref{eq:dio-odd-ceiling} holds for every $\Lambda \in \mathrm{MIO}(\CC^{d_1} \to \CC^d)$ at $d \in \{3, 5\}$. Sharpness is achieved for every Hermitian conference matrix $K_d$ ($\|K_d\|_\infty = 1$, $\Delta(K_d) = 0$) via the explicit $\mathrm{DIO}$ Choi matrix $J = \frac{1}{d}\bigl(\begin{smallmatrix} I_d & K_d \\ K_d & I_d \end{smallmatrix}\bigr) \succeq 0$ acting on $\ket{\Phi_2}\bra{\Phi_2}$, producing $\rho_K = \frac{1}{d}(I_d + K_d)$ with $C_{\ell_1}(\rho_K) = \frac{1}{d}\sum_{a \neq b} |(K_d)_{ab}| = \sqrt{d - 1}$ (even $d$) or $\frac{d - 1}{\sqrt{d}}$ (odd $d$).
+
+\emph{Part (b).} For $d = 3$ real $\mathrm{MIO}_{\RR}$, the Hermitian block $H$ in~\eqref{eq:sandwich} is real symmetric with $\Tr(H) = 0$ and $-M \preceq H \preceq M$. Depending on the sign of $h_{12} h_{13} h_{23}$, either there exists a sign vector $s \in \{\pm 1\}^3$ with $s_a s_b h_{ab} = |h_{ab}|$ for all $a \neq b$ (when $h_{12} h_{13} h_{23} \ge 0$), giving $0 \le s^T (M - H) s = \Tr(M) - \Tr(H) - \|\off(H)\|_{\ell_1} = 1 - \|\off(H)\|_{\ell_1}$, or there exists $s \in \{\pm 1\}^3$ with $s_a s_b h_{ab} = -|h_{ab}|$ for all $a \neq b$ (when $h_{12} h_{13} h_{23} < 0$), giving $0 \le s^T (M + H) s = \Tr(M) + \Tr(H) - \|\off(H)\|_{\ell_1} = 1 - \|\off(H)\|_{\ell_1}$. In both cases $\|\off(H)\|_{\ell_1} \le 1$, so~\eqref{eq:choi-reduction} forces $C_{\ell_1}(\Lambda(\rho)) \le C_{\ell_1}(\rho)$ for every real $\mathrm{MIO}_{\RR}$ channel into $\CC^3$.
+
+For $d = 4$, setting $K_4^{\mathrm{DIO}} := \frac{1}{\sqrt{2}}\bigl(\begin{smallmatrix} 0 & 1 & 1 & 0 \\ 1 & 0 & 0 & -1 \\ 1 & 0 & 0 & 1 \\ 0 & -1 & 1 & 0 \end{smallmatrix}\bigr)$ satisfies $(K_4^{\mathrm{DIO}})^2 = I_4$, $\Delta(K_4^{\mathrm{DIO}}) = 0$, and $\frac{1}{4}\|\off(K_4^{\mathrm{DIO}})\|_{\ell_1} = \sqrt{2}$; moreover, any zero-diagonal real symmetric involutory $K$ ($K^2 = I_4$) corresponds to a rank-$2$ projector $P = \frac{I_4 + K}{2}$ with $P_{aa} = \frac{1}{2}$, i.e.\ four unit vectors $w_a = (\cos\phi_a, \sin\phi_a) \in \RR^2$ forming a tight frame ($\sum_{a=1}^4 e^{2i\phi_a} = 0$, pairing into orthogonal pairs $\{\phi_1, \phi_1 + \frac{\pi}{2}\}$ and $\{\phi_2, \phi_2 + \frac{\pi}{2}\}$), yielding $\frac{1}{4}\sum_{a \neq b} |\cos(\phi_a - \phi_b)| = |\cos(\phi_1 - \phi_2)| + |\sin(\phi_1 - \phi_2)| \le \sqrt{2}$. Allowing nonzero traceless diagonal ($\mathrm{MIO}_{\RR}$), define for any $a, b > 0$ with $a + b = 1$ and $c := \sqrt{a b}$:
+\begin{equation}\label{eq:k4-golden}
+K_4^{\mathrm{MIO}}(a, b) \;:=\; \begin{pmatrix}
+a & b & c & c \\
+b & a & -c & -c \\
+c & -c & -a & b \\
+c & -c & b & -a
+\end{pmatrix}.
+\end{equation}
+Direct multiplication verifies $\Tr(K_4^{\mathrm{MIO}}) = 0$ and $(K_4^{\mathrm{MIO}})^2 = (a^2 + b^2 + 2c^2) I_4 = (a + b)^2 I_4 = I_4$. Its $\ell_1$-amplification equals $\frac{1}{4}(4 b + 8 c) = b + 2\sqrt{a b}$, which satisfies the exact SOS identity
+\[
+5(a + b)^2 - \bigl(2(b + 2c) - (a + b)\bigr)^2 \;=\; 4\bigl(b - a - c\bigr)^2 \;\ge\; 0,
+\]
+yielding $b + 2c \le \frac{1 + \sqrt{5}}{2} = \varphi$, uniquely attained at $a = \frac{5 - \sqrt{5}}{10}$, $b = \frac{5 + \sqrt{5}}{10}$, $c = \frac{1}{\sqrt{5}}$. Finally, $C_5$ (the Paley adjacency-sign matrix of the $5$-cycle) and $C_6$ (the Paley symmetric conference matrix of order $6$) are purely real, proving exact real-complex collapse at $d \in \{5, 6\}$.
+\end{proof}
+
+\section{Unified Five-Term Coherence Chain and Extremal Families}\label{sec:coherence-chain}
+
+We next unify the five fundamental coherence quantities $C_{\ell_1}, C_R, C_{\mathrm{tr}}, F_{\mathrm{SIO}}(\cdot, 2)$, and $F_{\mathrm{MIO}}(\cdot, 2)$ into a single all-$d$ inequality chain and prove exact saturation of the Bu--Singh--Fei--Pati--Wu~\cite{BuSingh2017} lower bound $C_R \ge C_{\ell_1}/(d - 1)$ and the leftmost distillation bound across every dimension $d \ge 2$.
+
+\begin{theorem}[Unified Five-Term Coherence Chain and Exact Extremal Families]\label{thm:coherence-chain}\leavevmode
+\begin{enumerate}
+\item[(a)] \textbf{Universal Five-Term All-$d$ Chain:} For every $d \ge 2$ and every $\rho \in \mathcal{D}(\CC^d)$,
+\begin{equation}\label{eq:five-term-chain}
+\begin{aligned}
+\frac{C_{\ell_1}(\rho)}{2(d - 1)}
+\;\le\; F_{\mathrm{SIO}}(\rho, 2) - \frac{1}{2}
+\;\le\; F_{\mathrm{MIO}}(\rho, 2) - \frac{1}{2}
+&\;\le\; C_{\mathrm{tr}}(\rho)
+\;\le\; \frac{C_{\ell_1}(\rho)}{2},\\
+\frac{C_{\ell_1}(\rho)}{d - 1} \;\le\; C_R(\rho) &\;\le\; C_{\ell_1}(\rho).
+\end{aligned}
+\end{equation}
+\item[(b)] \textbf{Exact All-$d$ Saturation on the Anti-Coherent Projector $\rho_\perp$ and Isotropic Slope Kink:} For every $d \ge 2$, the symmetric anti-coherent projector $\rho_\perp := \frac{1}{d - 1}(I_d - \ket{+_d}\bra{+_d}) \in \mathcal{D}(\CC^d)$ satisfies
+\begin{equation}\label{eq:rho-perp-exact}
+C_{\ell_1}(\rho_\perp) = 1, \quad
+C_R(\rho_\perp) = \frac{1}{d - 1}, \quad
+F_{\mathrm{SIO}}(\rho_\perp, 2) = F_{\mathrm{MIO}}(\rho_\perp, 2) = \frac{d}{2(d - 1)}, \quad
+C_{\mathrm{tr}}(\rho_\perp) = \frac{1}{d},
+\end{equation}
+simultaneously saturating both $C_R(\rho) \ge \frac{C_{\ell_1}(\rho)}{d - 1}$ and $F_{\mathrm{SIO}}(\rho, 2) - \frac{1}{2} \ge \frac{C_{\ell_1}(\rho)}{2(d - 1)}$ identically for all $d \ge 2$. More generally, across the entire isotropic line $\rho_p := p\ket{+_d}\bra{+_d} + (1 - p)\frac{I_d}{d}$ ($p \in [-\frac{1}{d - 1}, 1]$),
+\begin{equation}\label{eq:isotropic-kink}
+C_{\ell_1}(\rho_p) = (d - 1)|p|, \qquad
+C_R(\rho_p) = \begin{cases} (d - 1) p, & p \in [0, 1],\\ -p, & p \in [-\tfrac{1}{d - 1}, 0], \end{cases}
+\qquad
+C_{\mathrm{tr}}(\rho_p) = \frac{d - 1}{d}|p|,
+\end{equation}
+exhibiting an exact $(d - 1)$-fold slope kink in $C_R(\rho_p)$ across the maximally mixed state $p = 0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Part (a).} For any $\rho \in \mathcal{D}(\CC^d)$, construct the explicit $\mathrm{SIO}$ channel $\Lambda_{\mathrm{unif}} : \mathcal{L}(\CC^d) \to \mathcal{L}(\CC^2)$ with $\binom{d}{2}$ Kraus operators $K_{ab} := \frac{1}{\sqrt{d - 1}}(\ket{1}\bra{a} + e^{i\theta_{ab}}\ket{2}\bra{b})$ ($1 \le a < b \le d$), where $\rho_{ab} = |\rho_{ab}| e^{i\theta_{ab}}$ (with $\theta_{ab} = 0$ if $\rho_{ab} = 0$). Direct summation yields $\sum_{a < b} K_{ab}^\dagger K_{ab} = \frac{1}{d - 1}\sum_{a < b}(\ket{a}\bra{a} + \ket{b}\bra{b}) = I_d$, and
+\[
+F_{\mathrm{SIO}}(\rho, 2)
+\;\ge\; \sum_{1 \le a < b \le d} \bra{\Phi_2} K_{ab} \rho K_{ab}^\dagger \ket{\Phi_2}
+= \frac{1}{2(d - 1)}\sum_{a < b} \bigl(\rho_{aa} + \rho_{bb} + 2|\rho_{ab}|\bigr)
+= \frac{1}{2} + \frac{C_{\ell_1}(\rho)}{2(d - 1)}.
+\]
+The second inequality $F_{\mathrm{SIO}}(\rho, 2) \le F_{\mathrm{MIO}}(\rho, 2)$ follows from $\mathrm{SIO} \subset \mathrm{MIO}$. For the third inequality, let $W \in \mathcal{L}(\CC^d)$ attain $F_{\mathrm{MIO}}(\rho, 2) = \Tr(W \rho)$ with $0 \preceq W \preceq I_d$ and $\Delta(W) = \frac{1}{2} I_d$~\cite{Regula2018}. For every $\delta \in \mathcal{I}_d$, $\Tr(W \delta) = \Tr(\Delta(W)\delta) = \frac{1}{2}$, so the variational characterization of trace norm gives
+\[
+\frac{1}{2}\|\rho - \delta\|_1
+= \max_{0 \preceq P \preceq I_d} \Tr\bigl(P(\rho - \delta)\bigr)
+\;\ge\; \Tr\bigl(W(\rho - \delta)\bigr)
+= F_{\mathrm{MIO}}(\rho, 2) - \frac{1}{2};
+\]
+minimizing over $\delta \in \mathcal{I}_d$ proves $F_{\mathrm{MIO}}(\rho, 2) - \frac{1}{2} \le C_{\mathrm{tr}}(\rho)$. Finally, choosing $\delta = \Delta(\rho) \in \mathcal{I}_d$ and applying the triangle inequality to $\rho - \Delta(\rho) = \sum_{a < b} (\rho_{ab}\ket{a}\bra{b} + \overline{\rho_{ab}}\ket{b}\bra{a})$ gives $C_{\mathrm{tr}}(\rho) \le \frac{1}{2}\|\rho - \Delta(\rho)\|_1 \le \frac{1}{2}\sum_{a < b} 2|\rho_{ab}| = \frac{1}{2} C_{\ell_1}(\rho)$. The robustness bounds $\frac{C_{\ell_1}(\rho)}{d - 1} \le C_R(\rho) \le C_{\ell_1}(\rho)$ are recalled from~\cite{Napoli2016,Piani2016,BuSingh2017} (and follow directly from~\eqref{eq:five-term-chain} combined with $F_{\mathrm{MIO}}(\rho, 2) \le \frac{1}{2}(1 + C_R(\rho))$~\cite{Regula2018}).
+
+\emph{Part (b).} On $\rho_p = p\ket{+_d}\bra{+_d} + (1 - p)\frac{I_d}{d}$, the eigenvalues are $\frac{1 + (d - 1)p}{d}$ (on $\ket{+_d}$) and $\frac{1 - p}{d}$ (multiplicity $d - 1$ on $\ket{+_d}^\perp$), certifying PSD iff $p \in [-\frac{1}{d - 1}, 1]$. Every off-diagonal entry equals $p/d$, so $C_{\ell_1}(\rho_p) = d(d - 1)\frac{|p|}{d} = (d - 1)|p|$. For $C_{\mathrm{tr}}(\rho_p)$: $\rho_p$ commutes with all basis permutations, so by convexity of $\|\cdot\|_1$ the optimal $\delta \in \mathcal{I}_d$ is permutation-invariant, hence $\delta^* = \frac{I_d}{d}$, giving $C_{\mathrm{tr}}(\rho_p) = \frac{1}{2}\|p(\ket{+_d}\bra{+_d} - \frac{I_d}{d})\|_1 = \frac{|p|}{2}\bigl(\frac{d - 1}{d} + (d - 1)\frac{1}{d}\bigr) = \frac{d - 1}{d}|p|$. For $C_R(\rho_p)$:
+\begin{itemize}
+\item If $p \ge 0$, $\rho_p + (d - 1)p\,\rho_\perp = (1 + (d - 1)p)\frac{I_d}{d} \in (1 + (d - 1)p)\mathcal{I}_d$ gives $C_R(\rho_p) \le (d - 1)p$, matched identically by the dual witness $W_+ := d\ket{+_d}\bra{+_d}$ ($\Delta(W_+) = I_d$, $\Tr(W_+ \rho_p) = 1 + (d - 1)p$).
+\item If $p \le 0$, $\rho_p + (-p)\ket{+_d}\bra{+_d} = (1 - p)\frac{I_d}{d}$ gives $C_R(\rho_p) \le -p$, matched identically by the dual witness $W_- := \frac{d}{d - 1}(I_d - \ket{+_d}\bra{+_d})$ ($\Delta(W_-) = I_d$, $\Tr(W_- \rho_p) = 1 - p$).
+\end{itemize}
+Setting $p = -\frac{1}{d - 1}$ ($\rho_p = \rho_\perp$) yields $C_{\ell_1}(\rho_\perp) = 1$, $C_R(\rho_\perp) = \frac{1}{d - 1}$, $C_{\mathrm{tr}}(\rho_\perp) = \frac{1}{d}$, and $F_{\mathrm{MIO}}(\rho_\perp, 2) \le \frac{1}{2}(1 + C_R(\rho_\perp)) = \frac{d}{2(d - 1)} = \frac{1}{2} + \frac{C_{\ell_1}(\rho_\perp)}{2(d - 1)} \le F_{\mathrm{SIO}}(\rho_\perp, 2) \le F_{\mathrm{MIO}}(\rho_\perp, 2)$, forcing equality throughout~\eqref{eq:rho-perp-exact}.
+\end{proof}
+
+\section{Factor-Width-\texorpdfstring{$2$}{2} \texorpdfstring{$\mathrm{SIO}$}{SIO} Dual and \texorpdfstring{$1$}{1}-vs.-\texorpdfstring{$0$}{0} \texorpdfstring{$\mathrm{DIO}/\mathrm{MIO}$}{DIO/MIO}-vs.-\texorpdfstring{$\mathrm{SIO}$}{SIO} Distillation Gaps}\label{sec:dio-sio-gap}
+
+Lami, Regula, and Adesso~\cite{LamiRegulaAdesso2019} proved that asymptotic coherence distillation under $\mathrm{SIO}$ vanishes generically on full-rank states even when $\mathrm{MIO}/\mathrm{DIO}$ distillation is positive. We now establish an exact, closed-form one-shot characterization of $F_{\mathrm{SIO}}(\rho, 2)$ and prove that the Hermitian conference states $\rho_K = \frac{1}{d}(I_d + K)$ from Section~\ref{sec:mio-l1-amp} exhibit the strongest possible one-shot separation between $\mathrm{DIO}/\mathrm{MIO}$ and $\mathrm{SIO}$: exact $1$-versus-$0$ probabilistic distillation combined with an asymptotically maximal fidelity gap $\frac{1}{2} - \frac{1}{2\sqrt{d - 1}} \to \frac{1}{2}$.
+
+\begin{theorem}[Factor-Width-$2$ $\mathrm{SIO}$ Dual, $1$-vs.-$0$ Probabilistic Separation, and Maximal Fidelity Gap]\label{thm:dio-sio-gap}\leavevmode
+\begin{enumerate}
+\item[(a)] \textbf{Exact Factor-Width-$2$ Dual for $F_{\mathrm{SIO}}(\rho, 2)$:} For every $d \ge 2$ and every $\rho \in \mathcal{D}(\CC^d)$,
+\begin{equation}\label{eq:fsio-dual}
+F_{\mathrm{SIO}}(\rho, 2) \;=\; \frac{1}{2} + \max\!\left\{\sum_{\substack{1 \le a, b \le d\\ a \neq b}} |\rho_{ab}|\sqrt{w_{ab} w_{ba}} \;:\; w_{ab} \ge 0,\;\; \sum_{b \neq a} w_{ab} \le \frac{1}{2}\;\;\forall\, a \in \{1, \dots, d\}\right\}.
+\end{equation}
+\item[(b)] \textbf{Exact $1$-vs.-$0$ Probabilistic Separation and Maximal Fidelity Gap:} For every even $d \ge 4$ admitting a Hermitian conference matrix $C_d$ ($d = 4, 6, 8, \dots$), the rank-$d/2$ conference mixed state $\rho_K := \frac{1}{d}\bigl(I_d + \frac{1}{\sqrt{d - 1}} C_d\bigr) \in \mathcal{D}(\CC^d)$ satisfies
+\begin{equation}\label{eq:dio-sio-even}
+\begin{aligned}
+F_{\mathrm{DIO}}(\rho_K, 2) = F_{\mathrm{MIO}}(\rho_K, 2) &= 1, & P_{\max}^{\mathrm{DIO}}(\rho_K \to \ket{\Phi_2}) = P_{\max}^{\mathrm{MIO}}(\rho_K \to \ket{\Phi_2}) &= 1,\\
+F_{\mathrm{SIO}}(\rho_K, 2) &= \frac{1}{2} + \frac{1}{2\sqrt{d - 1}}, & P_{\max}^{\mathrm{SIO}}(\rho_K \to \ket{\Phi_2}) &= 0,
+\end{aligned}
+\end{equation}
+yielding the exact one-shot fidelity gap $F_{\mathrm{DIO}}(\rho_K, 2) - F_{\mathrm{SIO}}(\rho_K, 2) = \frac{1}{2} - \frac{1}{2\sqrt{d - 1}} \to \frac{1}{2}$ and exact advantage ratio $\frac{F_{\mathrm{DIO}}(\rho_K, 2) - 1/2}{F_{\mathrm{SIO}}(\rho_K, 2) - 1/2} = \sqrt{d - 1}$. Likewise, for every odd prime power $d = q \ge 3$ with Paley matrix $K_q = C_q/\sqrt{q}$,
+\begin{equation}\label{eq:dio-sio-odd}
+F_{\mathrm{DIO}}(\rho_{K_q}, 2) = \frac{2 q - 1}{2 q}, \qquad
+F_{\mathrm{SIO}}(\rho_{K_q}, 2) = \frac{1}{2} + \frac{1}{2\sqrt{q}}, \qquad
+P_{\max}^{\mathrm{SIO}}(\rho_{K_q} \to \ket{\Phi_2}) = 0,
+\end{equation}
+with exact advantage ratio $\frac{F_{\mathrm{DIO}}(\rho_{K_q}, 2) - 1/2}{F_{\mathrm{SIO}}(\rho_{K_q}, 2) - 1/2} = \frac{q - 1}{\sqrt{q}}$ matching Theorem~\ref{thm:mio-l1-amp}(a).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Part (a).} Let $\Lambda(\rho) = \sum_\mu K_\mu \rho K_\mu^\dagger \in \mathrm{SIO}(\CC^d \to \CC^2)$ be any strictly incoherent channel ($\sum_\mu K_\mu^\dagger K_\mu = I_d$). Because each $2 \times d$ Kraus operator $K_\mu$ has at most one nonzero entry in each row and each column, either $K_\mu$ has rank~$1$ ($K_\mu = c_\mu \ket{r_\mu}\bra{a_\mu}$, contributing $\frac{1}{2}|c_\mu|^2 \rho_{aa}$ and zero off-diagonal coherence to $\bra{\Phi_2} K_\mu \rho K_\mu^\dagger \ket{\Phi_2}$), or $K_\mu$ pairs two distinct basis states $a_\mu \neq b_\mu$ as $K_\mu = c_{\mu, 1}\ket{1}\bra{a_\mu} + c_{\mu, 2}\ket{2}\bra{b_\mu}$. Setting $w_{ab} := \frac{1}{2}\sum_{\mu : (a_\mu, b_\mu) = (a, b)} |c_{\mu, 1}|^2 + \frac{1}{2}\sum_{\mu : (a_\mu, b_\mu) = (b, a)} |c_{\mu, 2}|^2$ (so $w_{ab}$ accounts for half the diagonal Kraus weight placed on index $a$ paired with index $b$), the completeness relation $\sum_\mu (K_\mu^\dagger K_\mu)_{aa} = 1$ forces $\sum_{b \neq a} w_{ab} \le \frac{1}{2}$ for every $a = 1, \dots, d$. Meanwhile, summing $\bra{\Phi_2} K_\mu \rho K_\mu^\dagger \ket{\Phi_2} = \frac{1}{2}\bigl(|c_{\mu, 1}|^2 \rho_{a_\mu a_\mu} + |c_{\mu, 2}|^2 \rho_{b_\mu b_\mu} + 2\operatorname{Re}(c_{\mu, 1}\overline{c_{\mu, 2}}\rho_{a_\mu b_\mu})\bigr)$ over all $\mu$ and applying Cauchy--Schwarz to each unordered pair $\{a, b\}$ gives
+\[
+\bra{\Phi_2}\Lambda(\rho)\ket{\Phi_2}
+\;\le\; \frac{1}{2}\sum_{a=1}^d \rho_{aa} + \sum_{a < b} 2|\rho_{ab}|\sqrt{w_{ab} w_{ba}}
+\;=\; \frac{1}{2} + \sum_{a \neq b} |\rho_{ab}|\sqrt{w_{ab} w_{ba}}.
+\]
+Conversely, given any feasible nonnegative matrix $\{w_{ab}\}_{a \neq b}$ with $\sum_{b \neq a} w_{ab} \le \frac{1}{2}$, set $s_a := 1 - 2\sum_{b \neq a} w_{ab} \ge 0$ and define the explicit $\mathrm{SIO}$ Kraus operators $K_{ab} := \sqrt{2 w_{ab}}\ket{1}\bra{a} + e^{i\theta_{ab}}\sqrt{2 w_{ba}}\ket{2}\bra{b}$ ($1 \le a < b \le d$, where $\rho_{ab} = |\rho_{ab}| e^{i\theta_{ab}}$) together with the diagonal rank-$1$ remainder $K_a := \sqrt{s_a}\ket{1}\bra{a}$. Then $\sum_{a < b} K_{ab}^\dagger K_{ab} + \sum_a K_a^\dagger K_a = I_d$, every $K_{ab}$ and $K_a$ is strictly incoherent, and $\bra{\Phi_2}\Lambda(\rho)\ket{\Phi_2} = \frac{1}{2} + \sum_{a \neq b} |\rho_{ab}|\sqrt{w_{ab} w_{ba}}$ identically, proving~\eqref{eq:fsio-dual}.
+
+\emph{Part (b).} Let $K$ be either $C_d/\sqrt{d - 1}$ (even $d \ge 4$, $K^2 = I_d$, $\|K\|_F^2 = d$) or $C_q/\sqrt{q}$ (odd prime power $d = q \ge 3$, $\|K\|_F^2 = q - 1$), and set $\rho_K := \frac{1}{d}(I_d + K) \succeq 0$. Define the explicit CPTP channel $\Lambda_K : \mathcal{L}(\CC^d) \to \mathcal{L}(\CC^2)$ by
+\begin{equation}\label{eq:dio-conference-channel}
+\Lambda_K(X) \;:=\; \Tr\!\left(\frac{I_d + K}{2}\, X\right)\ket{\Phi_2}\bra{\Phi_2} + \Tr\!\left(\frac{I_d - K}{2}\, X\right)\ket{\Phi_2^\perp}\bra{\Phi_2^\perp},
+\end{equation}
+where $\ket{\Phi_2^\perp} := \frac{1}{\sqrt{2}}(\ket{1} - \ket{2})$. Because $-I_d \preceq K \preceq I_d$ and $\Delta(K) = 0$, $\Lambda_K$ is CPTP and satisfies $\Delta(\Lambda_K(X)) = \frac{1}{2}\Tr(X) I_2 = \Lambda_K(\Delta(X))$ for every $X \in \mathcal{L}(\CC^d)$, certifying $\Lambda_K \in \mathrm{DIO} \subset \mathrm{MIO}$. Evaluating on $\rho_K$ gives
+\[
+F_{\mathrm{DIO}}(\rho_K, 2) \;\ge\; \Tr\!\left(\frac{I_d + K}{2}\cdot\frac{I_d + K}{d}\right)
+= \frac{d + \|K\|_F^2}{2 d}
+= \begin{cases} 1, & \text{even } d,\\ \frac{2q - 1}{2q}, & \text{odd } d = q. \end{cases}
+\]
+For even $d$, $\Lambda_K(\rho_K) = \ket{\Phi_2}\bra{\Phi_2}$ deterministically, so $F_{\mathrm{DIO}} = F_{\mathrm{MIO}} = P_{\max}^{\mathrm{DIO}} = P_{\max}^{\mathrm{MIO}} = 1$. For odd $d = q$, any $W$ with $0 \preceq W \preceq I_q$ and $\Delta(W) = \frac{1}{2} I_q$ writes $W = \frac{1}{2}(I_q + L)$ with $\Delta(L) = 0$, $\|L\|_\infty \le 1$, so $\Tr(L) = 0 \implies \|L\|_F^2 \le q - 1$, and Cauchy--Schwarz gives $\Tr(\rho_{K_q} W) = \frac{1}{2} + \frac{1}{2q}\Tr(K_q L) \le \frac{1}{2} + \frac{1}{2q}\|K_q\|_F \|L\|_F \le \frac{1}{2} + \frac{q - 1}{2q} = \frac{2q - 1}{2q}$, proving exactness of $F_{\mathrm{DIO}}(\rho_{K_q}, 2) = F_{\mathrm{MIO}}(\rho_{K_q}, 2) = \frac{2q - 1}{2q}$.
+
+For $F_{\mathrm{SIO}}(\rho_K, 2)$, every off-diagonal entry of $\rho_K$ has identical modulus $r = \frac{1}{d\sqrt{d - 1}}$ (even $d$) or $r = \frac{1}{q\sqrt{q}}$ (odd $d = q$). Applying AM--GM $\sqrt{w_{ab} w_{ba}} \le \frac{w_{ab} + w_{ba}}{2}$ in~\eqref{eq:fsio-dual} gives
+\[
+\sum_{a \neq b} r\sqrt{w_{ab} w_{ba}} \;\le\; r\sum_{a=1}^d \sum_{b \neq a} w_{ab} \;\le\; \frac{d r}{2}
+= \begin{cases} \frac{1}{2\sqrt{d - 1}}, & \text{even } d,\\ \frac{1}{2\sqrt{q}}, & \text{odd } d = q, \end{cases}
+\]
+attained with equality by the uniform weights $w_{ab} = \frac{1}{2(d - 1)}$. Finally, for probabilistic conversion under $\mathrm{SIO}$, any successful $\mathrm{SIO}$ Kraus operator $K_\mu : \CC^d \to \CC^2$ producing $K_\mu \rho_K K_\mu^\dagger = p_\mu \ket{\Phi_2}\bra{\Phi_2}$ ($p_\mu > 0$) must pair two distinct levels $a \neq b$ as $K_\mu = c_1\ket{1}\bra{a} + c_2\ket{2}\bra{b}$ with $c_1 c_2 \neq 0$, which forces the $2 \times 2$ principal submatrix $\rho_K|_{\{a, b\}}$ to have rank~$1$ (determinant~$0$). However, for every $a \neq b$,
+\[
+\det\!\bigl(\rho_K|_{\{a, b\}}\bigr)
+= \frac{1}{d^2} - r^2
+= \begin{cases} \frac{d - 2}{d^2(d - 1)} > 0, & \text{even } d \ge 4,\\ \frac{q - 1}{q^3} > 0, & \text{odd } d = q \ge 3, \end{cases}
+\]
+proving $P_{\max}^{\mathrm{SIO}}(\rho_K \to \ket{\Phi_2}) = 0$ unconditionally.
+\end{proof}
+
+\section{Selective-\texorpdfstring{$\mathrm{MIO}$}{MIO} Probabilistic Ceilings and Exact Catalytic Amplification}\label{sec:smio-prob}
+
+When deterministic conversion $\rho \to \tau$ fails, one considers heralded probabilistic conversion under \emph{selective} $\mathrm{MIO}$ ($\mathrm{sMIO}$)~\cite{Fang2018PRL}: a completely positive, trace-non-increasing operation $\Lambda_0$ satisfying $\Lambda_0(\mathcal{I}_{d_1}) \subseteq \RR_+ \mathcal{I}_{d_2}$ and $\Lambda_0(\rho) = P\tau$ (completable to a CPTP $\mathrm{MIO}$ instrument $(\Lambda_0, \Lambda_1)$ via $\Lambda_1(X) = \Tr((I - \Lambda_0^\dagger(I)) X)\frac{I_{d_2}}{d_2} \in \mathrm{sMIO}$). Denote by $P_{\max}^{\mathrm{sMIO}}(\rho \to \tau)$ the maximum achievable success probability $P \in [0, 1]$. We prove that while $C_R(\rho)/C_R(\tau)$ bounds single-copy conversion tightly, attaching a coherent catalyst $\sigma_C$ strictly lifts this ceiling toward the universal catalyst-free limit $\frac{1 + C_R(\rho)}{1 + C_R(\tau)}$---and we construct explicit $\mathrm{sMIO}$ instruments saturating the catalytic ceiling identically for every $(d, m, k)$.
+
+\begin{theorem}[Selective-$\mathrm{MIO}$ Probabilistic Ceilings and Exact All-$(d, m, k)$ Catalytic Boost]\label{thm:smio-prob}\leavevmode
+\begin{enumerate}
+\item[(a)] \textbf{Single-Copy, Catalyst-Dependent, and Catalyst-Free Ceilings:} For every $d_1, d_2 \ge 2$, $k \ge 1$, $n \ge 1$, and states $\rho \in \mathcal{D}(\CC^{d_1})$, $\tau \in \mathcal{D}(\CC^{d_2})$ with $C_R(\tau) > 0$, and catalyst $\sigma_C \in \mathcal{D}(\CC^k)$:
+\begin{align}
+P_{\max}^{\mathrm{sMIO}}(\rho \to \tau) &\;\le\; \min\!\left(1,\; \frac{C_R(\rho)}{C_R(\tau)}\right), \label{eq:smio-single}\\
+P_{\max}^{\mathrm{sMIO}}(\rho \otimes \sigma_C \to \tau \otimes \sigma_C) &\;\le\; \min\!\left(1,\; \frac{\bigl(1 + C_R(\rho)\bigr)\bigl(1 + C_R(\sigma_C)\bigr) - 1}{\bigl(1 + C_R(\tau)\bigr)\bigl(1 + C_R(\sigma_C)\bigr) - 1}\right), \label{eq:smio-cat}\\
+\MoveEqLeft[10] \max\!\Bigl(P_{\max}^{\mathrm{sMIO}}(\rho \otimes \sigma_C \to \tau \otimes \sigma_C),\; P_{\max}^{\mathrm{sMIO}}(\rho^{\otimes n} \to \tau^{\otimes n})^{1/n}\Bigr) \nonumber\\
+&\;\le\; \min\!\left(1,\; \frac{1 + C_R(\rho)}{1 + C_R(\tau)}\right). \label{eq:smio-limit}
+\end{align}
+Whenever $0 < C_R(\rho) < C_R(\tau)$, the catalytic bound~\eqref{eq:smio-cat} is strictly increasing in $C_R(\sigma_C) \ge 0$, equals $\frac{C_R(\rho)}{C_R(\tau)}$ at $C_R(\sigma_C) = 0$ (incoherent catalyst), and ascends strictly toward $\frac{1 + C_R(\rho)}{1 + C_R(\tau)}$ as $C_R(\sigma_C) \to \infty$.
+\item[(b)] \textbf{Exact All-$(d, m, k)$ Catalytic Attainment and Unbounded $\frac{d}{2}\times$ Boost:} For every $d \ge 2$, $m \ge 2$, and $k \ge 1$, converting the anti-coherent state $\rho_\perp = \frac{1}{d - 1}(I_d - \ket{+_d}\bra{+_d})$ to $\ket{\Phi_m}$ assisted by the maximally coherent catalyst $\ket{\Phi_k}$ saturates~\eqref{eq:smio-single}--\eqref{eq:smio-cat} with exact equality:
+\begin{equation}\label{eq:rho-perp-cat-exact}
+P_{\max}^{\mathrm{sMIO}}\bigl(\rho_\perp \otimes \ket{\Phi_k}\bra{\Phi_k} \to \ket{\Phi_m}\bra{\Phi_m} \otimes \ket{\Phi_k}\bra{\Phi_k}\bigr)
+\;=\; \frac{d k - d + 1}{(d - 1)(m k - 1)}
+\;\xrightarrow{\;k \to \infty\;}\; \frac{d}{m(d - 1)},
+\end{equation}
+whereas $P_{\max}^{\mathrm{SIO}}(\rho_\perp \to \ket{\Phi_m}) = 0$ for all $d \ge 3, m \ge 2$. In particular, for $d = 3, m = 2$, $P_0 = \frac{1}{2} < P_2 = \frac{2}{3} < P_3 = \frac{7}{10} \to \frac{3}{4}$ (exact $\frac{3}{2}\times$ catalytic boost), while for general $d \ge 3$ and $m = 2$, the asymptotic catalytic amplification ratio equals $\frac{d}{2} \to \infty$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Part (a).} Let $\Lambda_0 \in \mathrm{sMIO}$ be any trace-non-increasing CP map with $\Lambda_0(\mathcal{I}_{d_1}) \subseteq \RR_+ \mathcal{I}_{d_2}$ and $\Lambda_0(\rho) = P\tau$ ($P > 0$). By definition~\eqref{eq:coherence-measures}, pick $\omega \in \mathcal{D}(\CC^{d_1})$ and $\delta \in \mathcal{I}_{d_1}$ with $\rho + C_R(\rho)\,\omega = (1 + C_R(\rho))\,\delta$. Applying $\Lambda_0$ gives
+\[
+P\tau + C_R(\rho)\,\Lambda_0(\omega) \;=\; \bigl(1 + C_R(\rho)\bigr)\,\Lambda_0(\delta) \;\in\; \RR_+ \mathcal{I}_{d_2}.
+\]
+Let $q_\omega := \Tr(\Lambda_0(\omega)) \in [0, 1]$. Since $C_R(\tau) > 0$, we must have $q_\omega > 0$ (otherwise $\tau \in \mathcal{I}_{d_2}$). Setting $\tilde{\omega} := \Lambda_0(\omega)/q_\omega \in \mathcal{D}(\CC^{d_2})$ and dividing by $P$ yields $\tau + \frac{C_R(\rho) q_\omega}{P}\,\tilde{\omega} \in \RR_+ \mathcal{I}_{d_2}$, which by definition of $C_R(\tau)$ forces $C_R(\tau) \le \frac{C_R(\rho) q_\omega}{P} \le \frac{C_R(\rho)}{P}$, proving~\eqref{eq:smio-single}. Applying~\eqref{eq:smio-single} to $\rho \otimes \sigma_C \to \tau \otimes \sigma_C$ and using exact multiplicativity $1 + C_R(A \otimes B) = (1 + C_R(A))(1 + C_R(B))$~\cite{Zhu2017,Regula2018} immediately proves~\eqref{eq:smio-cat}. Similarly, on $\rho^{\otimes n} \to \tau^{\otimes n}$,~\eqref{eq:smio-single} yields $P_n \le \frac{(1 + C_R(\rho))^n - 1}{(1 + C_R(\tau))^n - 1} < \bigl(\frac{1 + C_R(\rho)}{1 + C_R(\tau)}\bigr)^n$ whenever $C_R(\rho) < C_R(\tau)$ (and trivially $\le 1$ otherwise), proving~\eqref{eq:smio-limit}. Strict monotonicity of~\eqref{eq:smio-cat} in $r_c := C_R(\sigma_C)$ follows directly from $\frac{d}{dr_c}\frac{(1 + r_\rho)(1 + r_c) - 1}{(1 + r_\tau)(1 + r_c) - 1} = \frac{r_\tau - r_\rho}{((1 + r_\tau)(1 + r_c) - 1)^2} > 0$.
+
+\emph{Part (b).} Fix $d \ge 2, m \ge 2, k \ge 1$. Since $1 + C_R(\rho_\perp) = \frac{d}{d - 1}$, $1 + C_R(\ket{\Phi_m}) = m$, and $1 + C_R(\ket{\Phi_k}) = k$, the upper bound~\eqref{eq:smio-cat} equals $\frac{\frac{d k}{d - 1} - 1}{m k - 1} = \frac{d k - d + 1}{(d - 1)(m k - 1)} =: \alpha^* \in (0, 1]$ (noting $(d - 1)(m k - 1) - (d k - d + 1) = k((d - 1)m - d) \ge 0$ since $m \ge 2, d \ge 2$). To attain $\alpha^*$ identically, set $\Pi_1 := (I_d - \ket{+_d}\bra{+_d}) \otimes \ket{\Phi_k}\bra{\Phi_k}$ and $\Pi_2 := I_{dk} - \Pi_1$, and define the target state $\tau_{\mathrm{cat}} := \ket{\Phi_m}\bra{\Phi_m} \otimes \ket{\Phi_k}\bra{\Phi_k}$ and its orthogonal complement $\sigma_{\mathrm{comp}} := \frac{1}{m k - 1}(I_{mk} - \tau_{\mathrm{cat}})$. Consider the measure-and-prepare map
+\begin{equation}\label{eq:smio-cat-channel}
+\Lambda_0(X) \;:=\; \alpha^*\,\Tr(\Pi_1 X)\,\tau_{\mathrm{cat}} \;+\; \Tr(\Pi_2 X)\,\sigma_{\mathrm{comp}}.
+\end{equation}
+Because $\Pi_1, \Pi_2 \succeq 0$, $\Pi_1 + \Pi_2 = I_{dk}$, and $0 < \alpha^* \le 1$, $\Lambda_0$ is CP and trace-non-increasing. For every computational basis state $\ket{r}\bra{r}$ of $\CC^d \otimes \CC^k$, $\bra{r}\Pi_1\ket{r} = \frac{d - 1}{d k}$ and $\bra{r}\Pi_2\ket{r} = \frac{d k - d + 1}{d k}$, so
+\[
+\Lambda_0(\ket{r}\bra{r})
+= \alpha^*\frac{d - 1}{d k}\,\tau_{\mathrm{cat}} + \frac{d k - d + 1}{d k(m k - 1)}\,(I_{mk} - \tau_{\mathrm{cat}})
+= \frac{d k - d + 1}{d k(m k - 1)}\, I_{mk} \;\in\; \RR_+ \mathcal{I}_{mk},
+\]
+certifying $\Lambda_0 \in \mathrm{sMIO}$. Finally, $\Tr(\Pi_1(\rho_\perp \otimes \ket{\Phi_k}\bra{\Phi_k})) = 1$ and $\Tr(\Pi_2(\rho_\perp \otimes \ket{\Phi_k}\bra{\Phi_k})) = 0$, so $\Lambda_0(\rho_\perp \otimes \ket{\Phi_k}\bra{\Phi_k}) = \alpha^*\,\tau_{\mathrm{cat}}$, proving~\eqref{eq:rho-perp-cat-exact}. For $\mathrm{SIO}$, every $2 \times 2$ principal submatrix of $\rho_\perp$ has determinant $\frac{1}{d^2} - \frac{1}{d^2(d - 1)^2} = \frac{d - 2}{d(d - 1)^2} > 0$ for $d \ge 3$ (rank~$2$), ruling out any rank-$1$ $\mathrm{SIO}$ extraction of $\ket{\Phi_m}$ ($m \ge 2$).
+\end{proof}
+
+\section{Correlated Coherence Catalysis: Universal Floors and Error Laws}\label{sec:correlated-coherence}
+
+Allowing residual system--catalyst correlations in the final joint state $\rho_{SC} = \Lambda_{SC}(\rho \otimes \sigma_C)$ under a CPTP $\mathrm{MIO}$ channel $\Lambda_{SC}$ with exact marginals $\Tr_C \rho_{SC} = \tau$ and $\Tr_S \rho_{SC} = \sigma_C$ relaxes coherence monotones toward the relative entropy of coherence in the $k \to \infty$ limit~\cite{Rubboli2022,Lipka2024}. We establish exact non-asymptotic free-coherence, trace-distance, and mutual-information floors valid for \emph{every} CPTP $\mathrm{MIO}$ channel $\Lambda_{SC}$---including a sharp $4$-block Hadamard-pinched floor saturated across all even catalyst dimensions $k = 2m$ and multi-index $|I^*| = 2$ by explicit Hadamard-diagonal $\mathrm{DIO}$ channels---together with a $k$-independent error floor for incoherent catalysts.
+
+\begin{theorem}[Correlated Coherence-Catalysis Floors and Incoherent-Catalyst Error Law]\label{thm:correlated-coherence}
+Let $d \ge 2$, $k \ge 1$, $\rho, \tau \in \mathcal{D}(\CC^d)$, $\sigma_C \in \mathcal{D}(\CC^k)$, and let $\Lambda_{SC} \in \mathrm{MIO}(\CC^d \otimes \CC^k \to \CC^d \otimes \CC^k)$ be any CPTP maximally incoherent channel producing $\rho_{SC} := \Lambda_{SC}(\rho \otimes \sigma_C)$.
+\begin{enumerate}
+\item[(a)] \textbf{Mandatory Coherence Cost, Universal Witness Floor, and Exact $4\delta$ Hadamard-Pinched Floor:} Suppose $\Tr_C \rho_{SC} = \tau$, $\Tr_S \rho_{SC} = \sigma_C$, and $C_R(\rho) < C_R(\tau)$ (where uncorrelated $\mathrm{MIO}$ catalysis is impossible for all $k$). Then necessarily
+\begin{equation}\label{eq:corr-cmax-cost}
+C_{\max}(\sigma_C) \;\ge\; C_{\max}(\tau) - C_{\max}(\rho) \;>\; 0
+\end{equation}
+(forbidding incoherent catalysts $\sigma_C \in \mathcal{I}_k$ altogether). Moreover, for any optimal dual robustness witnesses $0 \preceq W_S$ ($\Delta(W_S) \preceq I_d$, $\Tr(W_S \tau) = 1 + C_R(\tau)$) and $0 \preceq W_C$ ($\Delta(W_C) \preceq I_k$, $\Tr(W_C \sigma_C) = 1 + C_R(\sigma_C)$),
+\begin{equation}\label{eq:corr-witness-floor}
+\|\rho_{SC} - \tau \otimes \sigma_C\|_1 \;\ge\; \frac{2\bigl(C_R(\tau) - C_R(\rho)\bigr)\bigl(1 + C_R(\sigma_C)\bigr)}{\|W_S\|_\infty \|W_C\|_\infty}.
+\end{equation}
+In addition, whenever $\tau = \sum_{i=1}^d q_i \ket{i_H}\bra{i_H}$ and $\sigma_C = \sum_{j=1}^k c_j \ket{j_H}\bra{j_H}$ are diagonal in orthonormal unbiased (Fourier/Hadamard) bases $\{\ket{i_H}\}_{i=1}^d$ and $\{\ket{j_H}\}_{j=1}^k$ ($|\langle a | i_H \rangle|^2 = \frac{1}{d}$, $|\langle b | j_H \rangle|^2 = \frac{1}{k}$), with peak-weight shells $I^* := \{i : q_i = \max_r q_r\}$ and $J^* := \{j : c_j = \max_s c_s\}$, $4$-block Hadamard pinching doubles~\eqref{eq:corr-witness-floor} universally for \emph{every} CPTP $\Lambda_{SC} \in \mathrm{MIO}$ to
+\begin{equation}\label{eq:corr-hadamard-4delta}
+\begin{aligned}
+\|\rho_{SC} - \tau \otimes \sigma_C\|_1 &\;\ge\; \frac{4 |I^*| |J^*|}{d\, k}\bigl(C_R(\tau) - C_R(\rho)\bigr)\bigl(1 + C_R(\sigma_C)\bigr),\\
+I(S:C)_{\rho_{SC}} &\;\ge\; \frac{8 |I^*|^2 |J^*|^2}{d^2 k^2 \ln 2}\bigl(C_R(\tau) - C_R(\rho)\bigr)^2\bigl(1 + C_R(\sigma_C)\bigr)^2 \;\mathrm{(bits)}.
+\end{aligned}
+\end{equation}
+The universal factor~$4$ in~\eqref{eq:corr-hadamard-4delta} is attained with exact equality ($\|\rho_{SC} - \tau \otimes \sigma_C\|_1 = \frac{1}{8}$) for every even catalyst dimension $k = 2m$ ($m \ge 1$) by an explicit Hadamard-diagonal $\mathrm{DIO} \subset \mathrm{MIO}$ channel on $d = 4$, $p_H = (\frac{1}{3}, \frac{1}{3}, \frac{1}{3}, 0)$, $q_H = (\frac{3}{8}, \frac{1}{4}, \frac{1}{4}, \frac{1}{8})$, $c_H = (\frac{3}{4}, \frac{1}{4}) \otimes u_m$ (and on $d = 8, k = 2$ with multi-index $|I^*| = 2$).
+\item[(b)] \textbf{Incoherent-Catalyst No-Go and $k$-Independent Approximate-Output Floor:} If $\sigma_C = \delta_C \in \mathcal{I}_k$ is incoherent of \emph{arbitrary dimension} $k \ge 1$, then for any CPTP $\Lambda_{SC} \in \mathrm{MIO}$ producing $\rho_{SC} = \Lambda_{SC}(\rho \otimes \delta_C)$ with approximate output $\rho_q' := \Tr_C \rho_{SC}$,
+\begin{equation}\label{eq:incoh-cat-floor}
+\begin{aligned}
+\|\rho_{SC} - \tau \otimes \delta_C\|_1 &\;\ge\; \|\rho_q' - \tau\|_1\\
+&\;\ge\; 2\max\!\left(\sup_{m \ge 2}\bigl(F_{\mathrm{MIO}}(\tau, m) - F_{\mathrm{MIO}}(\rho, m)\bigr)_+,\;\; \frac{\bigl(C_R(\tau) - C_R(\rho)\bigr)_+}{\|W_S\|_\infty}\right),
+\end{aligned}
+\end{equation}
+strictly independent of $k$ (in particular, $\|\rho_q' - \ket{\Phi_m}\bra{\Phi_m}\|_1 \ge 2(1 - F_{\mathrm{MIO}}(\rho, m)) > 0$ whenever $F_{\mathrm{MIO}}(\rho, m) < 1$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Part (a).} By~\eqref{eq:cr-dual}, pick $\delta_S \in \mathcal{I}_d$ and $\delta_C \in \mathcal{I}_k$ with $\rho \preceq (1 + C_R(\rho))\delta_S$ and $\sigma_C \preceq (1 + C_R(\sigma_C))\delta_C$. Since $\Lambda_{SC} \in \mathrm{MIO}$ is positive and maps $\delta_S \otimes \delta_C \in \mathcal{I}_{dk}$ to some $\Delta_{SC} \in \mathcal{I}_{dk}$,
+\begin{equation}\label{eq:coh-op-cap}
+\rho_{SC} = \Lambda_{SC}(\rho \otimes \sigma_C) \;\preceq\; \bigl(1 + C_R(\rho)\bigr)\bigl(1 + C_R(\sigma_C)\bigr)\,\Delta_{SC}.
+\end{equation}
+Tracing out $C$ yields $\tau \preceq (1 + C_R(\rho))(1 + C_R(\sigma_C))\,\Tr_C(\Delta_{SC})$ with $\Tr_C(\Delta_{SC}) \in \mathcal{I}_d$, so $1 + C_R(\tau) \le (1 + C_R(\rho))(1 + C_R(\sigma_C))$, proving~\eqref{eq:corr-cmax-cost}. Next, define $P := (W_S / \|W_S\|_\infty) \otimes (W_C / \|W_C\|_\infty)$, which satisfies $0 \preceq P \preceq I_{dk}$ and $\Delta(P) \preceq \frac{1}{\|W_S\|_\infty \|W_C\|_\infty} I_{dk}$. Using~\eqref{eq:coh-op-cap}, $\Tr(P \rho_{SC}) \le \frac{(1 + C_R(\rho))(1 + C_R(\sigma_C))}{\|W_S\|_\infty \|W_C\|_\infty}$, while $\Tr(P(\tau \otimes \sigma_C)) = \frac{(1 + C_R(\tau))(1 + C_R(\sigma_C))}{\|W_S\|_\infty \|W_C\|_\infty}$. Subtracting and applying $\|A\|_1 = 2\max_{0 \preceq P \preceq I} \Tr(P A)$ proves~\eqref{eq:corr-witness-floor}.
+
+Now suppose $\tau$ and $\sigma_C$ are diagonal in unbiased bases $\{\ket{i_H}\}$ and $\{\ket{j_H}\}$. Note that for any unbiased-diagonal state $\tau = \sum_i q_i \ket{i_H}\bra{i_H}$, $1 + C_R(\tau) = d \max_i q_i$ (primal: $\tau \preceq (\max_i q_i) I_d = (d \max_i q_i)\frac{I_d}{d}$; dual: $W = d\ket{i^*_H}\bra{i^*_H}$ has $\Delta(W) = I_d$ and $\Tr(W\tau) = d \max_i q_i$), and likewise $1 + C_R(\sigma_C) = k \max_j c_j$. Apply the CPTP Hadamard-basis dephasing channel $\mathcal{D}_H^S \otimes \mathcal{D}_H^C$, producing the joint distribution $P_{SC}(i, j) := \bra{i_H, j_H}\rho_{SC}\ket{i_H, j_H}$. Because $\tau \otimes \sigma_C$ is invariant under $\mathcal{D}_H^S \otimes \mathcal{D}_H^C$ and trace norm contracts under CPTP maps, $\|\rho_{SC} - \tau \otimes \sigma_C\|_1 \ge \|P_{SC} - q \otimes c\|_1$. Moreover, because every diagonal $\Delta_{SC} \in \mathcal{I}_{dk}$ satisfies $\bra{i_H, j_H}\Delta_{SC}\ket{i_H, j_H} = \frac{1}{d k}$ identically,~\eqref{eq:coh-op-cap} gives the uniform cap
+\[
+P_{SC}(i, j) \;\le\; \frac{(1 + C_R(\rho))(1 + C_R(\sigma_C))}{d k} \qquad \forall (i, j).
+\]
+Setting $\Delta_{ij} := P_{SC}(i, j) - q_i c_j$ (zero row and column sums) and noting $q_i c_j = \frac{(1 + C_R(\tau))(1 + C_R(\sigma_C))}{d k}$ for all $(i, j) \in I^* \times J^*$, we obtain $\sum_{i \in I^*, j \in J^*} \Delta_{ij} \le -\delta$ where $\delta := \frac{|I^*| |J^*|}{d k}(C_R(\tau) - C_R(\rho))(1 + C_R(\sigma_C)) > 0$. Partitioning $\{1, \dots, d\} \times \{1, \dots, k\}$ into the four disjoint blocks $I^* \times J^*$, $I^* \times (J^*)^c$, $(I^*)^c \times J^*$, and $(I^*)^c \times (J^*)^c$, zero marginal sums force each block to contribute at least $\delta$ to $\|P_{SC} - q \otimes c\|_1$, yielding $\|\rho_{SC} - \tau \otimes \sigma_C\|_1 \ge 4\delta$; quantum Pinsker's inequality $I(S:C)_{\rho_{SC}} \ge \frac{1}{2\ln 2}\|\rho_{SC} - \tau \otimes \sigma_C\|_1^2$ bits proves~\eqref{eq:corr-hadamard-4delta}.
+
+To certify exact saturation by a CPTP $\mathrm{DIO} \subset \mathrm{MIO}$ channel, observe that any doubly-stochastic matrix $W$ in an unbiased basis $\{\ket{x_H}\}$ of $\CC^N$ defines the measure-and-prepare map $\Lambda_W(X) := \sum_{y=1}^N \Tr(M_y X)\ket{y_H}\bra{y_H}$, where $M_y := \sum_x W_{yx}\ket{x_H}\bra{x_H} \succeq 0$ satisfies $\sum_y M_y = I_N$ and $\bra{a} M_y \ket{a} = \frac{1}{N}\sum_x W_{yx} = \frac{1}{N}$ for all $a$. Consequently, $\Delta(\Lambda_W(X)) = \frac{1}{N}\Tr(X) I_N = \Lambda_W(\Delta(X))$, certifying $\Lambda_W \in \mathrm{DIO} \subset \mathrm{MIO}$. By Hardy--Littlewood--P\'olya, a doubly-stochastic Hadamard $\mathrm{DIO}$ channel maps $p_H \otimes c_H \mapsto P_{SC}$ iff $p_H \otimes c_H \succ_{\mathrm{maj}} P_{SC}$. Setting $d = 4$, $k = 2$, $p_H = (\frac{1}{3}, \frac{1}{3}, \frac{1}{3}, 0)$ ($C_R = \frac{1}{3}$), $q_H = (\frac{3}{8}, \frac{1}{4}, \frac{1}{4}, \frac{1}{8})$ ($C_R = \frac{1}{2}$, $|I^*| = 1$), $c_H = (\frac{3}{4}, \frac{1}{4})$ ($1 + C_R = \frac{3}{2}$, $|J^*| = 1$), and
+\[
+P_{SC}^{(2)} \;:=\; \frac{1}{32}\begin{pmatrix} 8 & 4 \\ 7 & 1 \\ 6 & 2 \\ 3 & 1 \end{pmatrix},
+\]
+direct inspection confirms exact marginals $(q_H, c_H)$, exact majorization $p_H \otimes c_H \succ_{\mathrm{maj}} P_{SC}^{(2)}$ (sorted prefix sums in $96$ths: $[24, 45, 63, 75, 84, 90, 93, 96] \le [24, 48, 72, 80, 88, 96, 96, 96]$), and exact $L^1$ saturation $\|P_{SC}^{(2)} - q_H \otimes c_H\|_1 = \frac{4}{32} = \frac{1}{8} = 4\delta$. Tensoring with $u_m$ ($P_{SC}^{(2m)} := P_{SC}^{(2)} \otimes u_m$) preserves $\mathrm{DIO}$ realizability and exact saturation $\frac{1}{8}$ for every even $k = 2m$ (and splitting each system level into $2$ equal sublevels yields the $8 \times 2$ multi-index $|I^*| = 2$ saturation).
+
+\emph{Part (b).} If $\sigma_C = \delta_C \in \mathcal{I}_k$, then $\Psi(X) := \Tr_C[\Lambda_{SC}(X \otimes \delta_C)]$ is itself a CPTP $\mathrm{MIO}$ channel on $\CC^d$ mapping $\rho \mapsto \rho_q'$. By monotonicity of $F_{\mathrm{MIO}}(\cdot, m)$ and $C_R(\cdot)$ under $\mathrm{MIO}$, $F_{\mathrm{MIO}}(\rho_q', m) \le F_{\mathrm{MIO}}(\rho, m)$ and $C_R(\rho_q') \le C_R(\rho)$. For any $W_m$ ($0 \preceq W_m \preceq I_d$, $\Delta(W_m) = \frac{1}{m} I_d$) attaining $F_{\mathrm{MIO}}(\tau, m) = \Tr(W_m \tau)$, we have $\frac{1}{2}\|\rho_q' - \tau\|_1 \ge \Tr(W_m(\tau - \rho_q')) \ge F_{\mathrm{MIO}}(\tau, m) - F_{\mathrm{MIO}}(\rho_q', m) \ge F_{\mathrm{MIO}}(\tau, m) - F_{\mathrm{MIO}}(\rho, m)$. Likewise, testing $P = W_S / \|W_S\|_\infty$ gives $\frac{1}{2}\|\rho_q' - \tau\|_1 \ge \frac{\Tr(W_S(\tau - \rho_q'))}{\|W_S\|_\infty} \ge \frac{C_R(\tau) - C_R(\rho)}{\|W_S\|_\infty}$. Combining with data processing $\|\rho_{SC} - \tau \otimes \delta_C\|_1 \ge \|\rho_q' - \tau\|_1$ proves~\eqref{eq:incoh-cat-floor}.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.80]
+% ===================== PANEL (a): Exact MIO/DIO l1-Amplification Ceilings vs d (Real vs Complex) =====================
+\begin{scope}[shift={(0,0)}]
+  \node[anchor=south,font=\bfseries\small] at (3.00, 6.10) {(a) $\mathrm{MIO}/\mathrm{DIO}$ $\ell_1$-Amplification vs.\ $d$};
+  % Axes: d in [2, 6] -> x = (d - 1.6) * (5.60 / 4.6); amp in [0.8, 2.4] -> y = (amp - 0.8) * (3.30 / 1.6)
+  \draw[->,thick] (0,0) -- (6.15,0) node[below right,font=\footnotesize] {$d$};
+  \draw[->,thick] (0,0) -- (0,5.85);
+  \node[rotate=90,anchor=south,font=\footnotesize] at (-0.98,2.75) {Max Ratio $C_{\ell_1}(\Lambda(\rho))/C_{\ell_1}(\rho)$};
+
+  \foreach \dv in {2, 3, 4, 5, 6} {
+    \draw ({(\dv - 1.6)*5.60/4.6}, 0) -- ({(\dv - 1.6)*5.60/4.6}, -0.10);
+    \node[below,font=\scriptsize] at ({(\dv - 1.6)*5.60/4.6}, -0.12) {$\dv$};
+  }
+  \foreach \yv/\lbl in {1.00/{$1.0$}, 1.50/{$1.5$}, 2.00/{$2.0$}, 2.236/{$\sqrt{5}$}} {
+    \draw (0, {(\yv - 0.8)*3.30/1.6}) -- (-0.10, {(\yv - 0.8)*3.30/1.6});
+    \node[left,font=\scriptsize] at (-0.12, {(\yv - 0.8)*3.30/1.6}) {\lbl};
+  }
+
+  % Reference curve sqrt(d-1) (gray dashed)
+  \draw[thick,gray!65,dashed]
+    plot[domain=2:6,samples=50] ({(\x - 1.6)*5.60/4.6}, {(sqrt(\x - 1) - 0.8)*3.30/1.6});
+
+  % Complex DIO = MIO parity sequence: (2,1), (3,1.1547), (4,1.7321), (5,1.7889), (6,2.2361)
+  \draw[very thick,blue!75!black]
+    ({(2-1.6)*5.60/4.6}, {(1.0000-0.8)*3.30/1.6}) --
+    ({(3-1.6)*5.60/4.6}, {(1.1547-0.8)*3.30/1.6}) --
+    ({(4-1.6)*5.60/4.6}, {(1.7321-0.8)*3.30/1.6}) --
+    ({(5-1.6)*5.60/4.6}, {(1.7889-0.8)*3.30/1.6}) --
+    ({(6-1.6)*5.60/4.6}, {(2.2361-0.8)*3.30/1.6});
+
+  % Real MIO: (2,1), (3,1), (4,1.6180), (5,1.7889), (6,2.2361)
+  \draw[very thick,orange!85!black,densely dashed]
+    ({(2-1.6)*5.60/4.6}, {(1.0000-0.8)*3.30/1.6}) --
+    ({(3-1.6)*5.60/4.6}, {(1.0000-0.8)*3.30/1.6}) --
+    ({(4-1.6)*5.60/4.6}, {(1.6180-0.8)*3.30/1.6}) --
+    ({(5-1.6)*5.60/4.6}, {(1.7889-0.8)*3.30/1.6}) --
+    ({(6-1.6)*5.60/4.6}, {(2.2361-0.8)*3.30/1.6});
+
+  % Markers
+  \foreach \dv/\yv in {2/1.0000, 3/1.1547, 4/1.7321, 5/1.7889, 6/2.2361} {
+    \fill[blue!75!black] ({(\dv - 1.6)*5.60/4.6}, {(\yv - 0.8)*3.30/1.6}) circle (2.3pt);
+  }
+  \fill[orange!85!black] ({(3-1.6)*5.60/4.6}, {(1.0000-0.8)*3.30/1.6}) circle (2.3pt);
+  \fill[orange!85!black] ({(4-1.6)*5.60/4.6}, {(1.6180-0.8)*3.30/1.6}) circle (2.3pt);
+  \fill[teal!70!black] ({(4-1.6)*5.60/4.6}, {(1.4142-0.8)*3.30/1.6}) circle (2.3pt);
+
+  % Annotations for d=3 and d=4
+  \node[anchor=west,font=\scriptsize,blue!75!black,fill=white,inner sep=1pt] at (1.85, 2.55) {$\sqrt{3}$};
+  \draw[->,thick,blue!75!black,shorten >=3pt] (2.28, 2.40) -- ({(4-1.6)*5.60/4.6}, {(1.7321-0.8)*3.30/1.6});
+  \node[anchor=west,font=\scriptsize,orange!85!black,fill=white,inner sep=1pt] at (3.65, 1.50) {$\varphi = \tfrac{1+\sqrt{5}}{2}$};
+  \draw[->,thick,orange!85!black,shorten >=3pt] (3.62, 1.55) -- ({(4-1.6)*5.60/4.6}, {(1.6180-0.8)*3.30/1.6});
+  \node[anchor=west,font=\scriptsize,teal!70!black,fill=white,inner sep=1pt] at (3.65, 0.90) {$\mathrm{DIO}_{\RR}$: $\sqrt{2}$};
+  \draw[->,thick,teal!70!black,shorten >=3pt] (3.62, 0.98) -- ({(4-1.6)*5.60/4.6}, {(1.4142-0.8)*3.30/1.6});
+  \node[anchor=west,font=\scriptsize,blue!75!black,fill=white,inner sep=1pt] at (0.45, 1.45) {$\tfrac{2}{\sqrt{3}}$};
+  \draw[->,thick,blue!75!black,shorten >=3pt] (0.90, 1.32) -- ({(3-1.6)*5.60/4.6}, {(1.1547-0.8)*3.30/1.6});
+
+  % Legend strictly above y=3.60
+  \node[draw=gray!60,fill=white,rounded corners=2pt,inner sep=4pt,anchor=south west,font=\scriptsize] at (0.18, 3.62) {%
+    \renewcommand{\arraystretch}{1.32}%
+    \begin{tabular}{@{}c@{\hspace{5pt}}l@{}}
+      \tikz[baseline=-0.5ex]\draw[very thick,blue!75!black] (0,0) -- (0.45,0); & Complex $\mathrm{DIO}_{\CC} = \mathrm{MIO}_{\CC}$ \\
+      \tikz[baseline=-0.5ex]\draw[very thick,orange!85!black,densely dashed] (0,0) -- (0.45,0); & Real $\mathrm{MIO}_{\RR}$ ($d=4$: $\varphi$) \\
+      \tikz[baseline=-0.5ex]\draw[thick,gray!65,dashed] (0,0) -- (0.45,0); & Universal ceiling $\sqrt{d - 1}$
+    \end{tabular}%
+  };
+\end{scope}
+
+% ===================== PANEL (b): Exact DIO/MIO vs SIO Distillation Fidelity on Conference States rho_K =====================
+\begin{scope}[shift={(9.25,0)}]
+  \node[anchor=south,font=\bfseries\small] at (3.05, 6.10) {(b) Conference Distillation $F_{\mathrm{DIO}}$ vs.\ $F_{\mathrm{SIO}}$};
+  % Axes: d in [3, 10] -> x = (d - 2.4) * (5.60 / 8.0); F in [0.45, 1.05] -> y = (F - 0.45) * (3.30 / 0.60)
+  \draw[->,thick] (0,0) -- (6.15,0) node[below right,font=\footnotesize] {$d$};
+  \draw[->,thick] (0,0) -- (0,5.85);
+  \node[rotate=90,anchor=south,font=\footnotesize] at (-0.98,2.75) {Distillation Fidelity $F(\rho_K, 2)$};
+
+  \foreach \dv in {3, 4, 5, 6, 8, 10} {
+    \draw ({(\dv - 2.4)*5.60/8.0}, 0) -- ({(\dv - 2.4)*5.60/8.0}, -0.10);
+    \node[below,font=\scriptsize] at ({(\dv - 2.4)*5.60/8.0}, -0.12) {$\dv$};
+  }
+  \foreach \fv/\lbl in {0.50/{$\tfrac{1}{2}$}, 0.75/{$\tfrac{3}{4}$}, 1.00/{$1$}} {
+    \draw (0, {(\fv - 0.45)*3.30/0.60}) -- (-0.10, {(\fv - 0.45)*3.30/0.60});
+    \node[left,font=\scriptsize] at (-0.12, {(\fv - 0.45)*3.30/0.60}) {\lbl};
+  }
+
+  % Trivial incoherent floor F = 1/2 (red dotted)
+  \draw[thick,red!70!black,densely dotted] (0, {(0.50 - 0.45)*3.30/0.60}) -- (5.60, {(0.50 - 0.45)*3.30/0.60});
+
+  % F_DIO even d = 4, 6, 8, 10 -> 1.000 (blue solid)
+  \draw[very thick,blue!75!black]
+    ({(4-2.4)*5.60/8.0}, {(1.00-0.45)*3.30/0.60}) --
+    ({(10-2.4)*5.60/8.0}, {(1.00-0.45)*3.30/0.60});
+  \foreach \dv in {4, 6, 8, 10} {
+    \fill[blue!75!black] ({(\dv - 2.4)*5.60/8.0}, {(1.00 - 0.45)*3.30/0.60}) circle (2.3pt);
+  }
+  % Odd d Paley points F_DIO = (2d-1)/(2d): (3, 0.8333), (5, 0.9000), (7, 0.9286)
+  \foreach \dv/\fv in {3/0.8333, 5/0.9000, 7/0.9286} {
+    \fill[blue!45!cyan] ({(\dv - 2.4)*5.60/8.0}, {(\fv - 0.45)*3.30/0.60}) circle (2.1pt);
+  }
+
+  % F_SIO even curve 0.5 + 0.5/sqrt(d-1) on [4, 10] (teal dashed)
+  \draw[very thick,teal!70!black,dashed]
+    plot[domain=4:10,samples=40] ({(\x - 2.4)*5.60/8.0}, {(0.5 + 0.5/sqrt(\x - 1) - 0.45)*3.30/0.60});
+  \foreach \dv/\fv in {3/0.7887, 4/0.7887, 5/0.7236, 6/0.7236, 8/0.6890, 10/0.6667} {
+    \fill[teal!70!black] ({(\dv - 2.4)*5.60/8.0}, {(\fv - 0.45)*3.30/0.60}) circle (2.2pt);
+  }
+
+  % Vertical double-arrow showing widening gap at d = 10 (1 - 2/3 = 1/3)
+  \draw[<->,thick,orange!85!black]
+    ({(10-2.4)*5.60/8.0}, {(0.6667-0.45)*3.30/0.60 + 0.08}) --
+    ({(10-2.4)*5.60/8.0}, {(1.0000-0.45)*3.30/0.60 - 0.08});
+  \node[anchor=east,font=\scriptsize,orange!85!black,fill=white,inner sep=1.2pt] at (5.15, 2.08) {Gap $\to \tfrac{1}{2}$};
+  \node[anchor=west,font=\scriptsize,teal!70!black,fill=white,inner sep=1pt] at (1.55, 0.72) {$P_{\max}^{\mathrm{SIO}} = 0$ ($\forall d \ge 3$)};
+
+  % Legend strictly above y=3.60
+  \node[draw=gray!60,fill=white,rounded corners=2pt,inner sep=4pt,anchor=south west,font=\scriptsize] at (0.18, 3.62) {%
+    \renewcommand{\arraystretch}{1.32}%
+    \begin{tabular}{@{}c@{\hspace{5pt}}l@{}}
+      \tikz[baseline=-0.5ex]\draw[very thick,blue!75!black] (0,0) -- (0.45,0); & $F_{\mathrm{DIO}}(\rho_K, 2) = 1$ (even $d$) \\
+      \tikz[baseline=-0.5ex]\draw[very thick,teal!70!black,dashed] (0,0) -- (0.45,0); & $F_{\mathrm{SIO}}(\rho_K, 2) = \tfrac{1}{2} + \tfrac{1}{2\sqrt{d - 1}}$ \\
+      \tikz[baseline=-0.5ex]\draw[thick,red!70!black,densely dotted] (0,0) -- (0.45,0); & Incoherent trivial floor $\tfrac{1}{2}$
+    \end{tabular}%
+  };
+\end{scope}
+\end{tikzpicture}
+\caption{Exact structural separations in quantum coherence resource theory. \textbf{(a)}~Exact $\mathrm{MIO}/\mathrm{DIO}$ $\ell_1$-coherence amplification ratios across $d = 2..6$ (Theorem~\ref{thm:mio-l1-amp}): the complex parity ceiling ($\sqrt{d - 1}$ even, $\frac{d - 1}{\sqrt{d}}$ odd; blue) versus real $\mathrm{MIO}_{\RR}$ (orange dashed), revealing the $d = 3$ real no-go ($1 < \frac{2}{\sqrt{3}}$), the $d = 4$ three-tier golden-ratio hierarchy ($\sqrt{2} < \varphi = \frac{1 + \sqrt{5}}{2} < \sqrt{3}$), and exact real-complex collapse at $d = 5, 6$ via Paley matrices $C_5, C_6$. \textbf{(b)}~Exact one-shot qubit distillation fidelity on conference mixed states $\rho_K$ (Theorem~\ref{thm:dio-sio-gap}): exact deterministic distillation $F_{\mathrm{DIO}} = P_{\max}^{\mathrm{DIO}} = 1$ for even $d$ (and $\frac{2d - 1}{2d}$ for odd Paley $d$) versus $F_{\mathrm{SIO}} = \frac{1}{2} + \frac{1}{2\sqrt{d - 1}} \to \frac{1}{2}$ (with $P_{\max}^{\mathrm{SIO}} = 0$ for every $d \ge 3$), widening toward the maximal possible gap $\frac{1}{2}$.}
+\label{fig:coherence-gaps}
+\end{figure}
+
+\section{Independent Verification Artifacts and Scope Boundary}\label{sec:verification}
+
+All quantitative pillars of Theorems~\ref{thm:mio-l1-amp}--\ref{thm:correlated-coherence} are backed by two independent verification artifacts in \url{https://github.com/lluiseriksson/quantum-coherence-resource-geometry}:
+
+\begin{enumerate}\raggedright
+\item \textbf{Standalone Zero-Mathlib Lean 4.36.0 Formalization} (\code{lean/QuantumCoherenceGeometry.lean}, \code{lean/AuditAxioms.lean}):
+  Contains $26$ formally proved cleared-denominator integer certificates---comprising universally quantified algebraic, SOS, and positivity lemmas, the complete signed-vector $d = 3$ real no-go theorem, complete Hadamard-basis majorization certificates for the $4 \times 2$ and $8 \times 2$ ($|I^*| = 2$) correlated-catalysis witnesses, and rational benchmark cross-checks (while full matrix-eigenvalue and channel constructions reside in the accompanying SymPy suite)---compiled with \code{-DwarningAsError=true}, zero \code{sorry}, zero external imports, and audited via {\footnotesize\texttt{\#print axioms}} to depend exclusively on Lean~4 core axioms:
+  \begin{itemize}\raggedright
+  \item \emph{Theorem~\ref{thm:mio-l1-amp} ($7$ theorems):} \code{mio_all_d_variance_cauchy_schwarz_core}, \code{dio_odd_d_parity_ceiling_core}, \code{mio_d3_variance_negative_discriminant}, \code{mio_d5_variance_negative_discriminant}, \code{real_mio_d3_signed_vector_nogo}, \code{d4_real_mio_golden_ratio_orthogonality}, and \code{d4_three_tier_hierarchy_strict_separation}.
+  \item \emph{Theorem~\ref{thm:coherence-chain} ($5$ theorems):} \code{anti_coherent_rho_perp_robustness_and_l1}, \code{coherence_five_term_chain_strict_ordering}, \code{isotropic_coherence_slope_kink_ratio}, \code{conference_state_measure_identities}, and \code{robustness_l1_lower_bound_all_d}.
+  \item \emph{Theorem~\ref{thm:dio-sio-gap} ($5$ theorems):} \code{sio_factor_width2_amgm_bound}, \code{conference_state_2x2_principal_det_strict_pos}, \code{dio_vs_sio_distillation_gap_monotone_ascent}, \code{conference_state_advantage_ratio_parity}, and \code{odd_conference_d3_d5_exact_gaps}.
+  \item \emph{Theorem~\ref{thm:smio-prob} ($4$ theorems):} \code{smio_probabilistic_ceiling_strictly_below_ratio}, \code{smio_catalytic_monotone_ascent_and_limit}, \code{smio_rho_perp_catalytic_attainment_exact}, and \code{smio_vs_sio_rho_perp_separation_d3_m2}.
+  \item \emph{Theorem~\ref{thm:correlated-coherence} ($5$ theorems):} \code{correlated_coherence_min_catalyst_cmax_cost}, \code{hadamard_4block_zero_marginal_doubling}, \code{correlated_coherence_4x2_exact_saturation}, \code{correlated_coherence_8x2_multi_index_saturation}, and \code{incoherent_catalyst_mio_error_floor}.
+  \end{itemize}
+\item \textbf{Zero-Float Exact Symbolic and Rational Suite} (\code{scripts/verify_quantum_coherence_geometry.py}, \code{tests/test_quantum_coherence_geometry.py}):
+  Six \code{pytest} test functions using exact rational and symbolic \code{SymPy} arithmetic exclusively, enforced by a static AST audit (\code{ZERO_FLOAT_AST_CLEAN}):
+  \begin{itemize}\raggedright
+  \item Exact conference-matrix $\mathrm{DIO}$ Choi verification across $d = 2..6$, SOS negative-discriminant identities for $d \in \{3, 5\}$ $\mathrm{MIO}$, and explicit $d = 4$ real $\mathrm{DIO}_{\RR}$ ($\sqrt{2}$) and real $\mathrm{MIO}_{\RR}$ ($\varphi = \frac{1 + \sqrt{5}}{2}$) involutory channels;
+  \item Exact primal/dual robustness and trace-distance verification on $\rho_\perp$ ($d = 2..6$) and isotropic states $\rho_p$ ($d = 3, 4$);
+  \item Explicit CPTP $\mathrm{DIO}$ distillation channels and $\mathrm{SIO}$ Kraus operators verifying $F_{\mathrm{DIO}} = 1$ vs.\ $F_{\mathrm{SIO}} = \frac{1}{2} + \frac{1}{2\sqrt{d - 1}}$, $2 \times 2$ positive determinants ($P_{\max}^{\mathrm{SIO}} = 0$), and exact parity advantage ratios across $d = 3, 4, 5, 6$;
+  \item Explicit selective-$\mathrm{MIO}$ catalytic instruments $\Lambda_0$ attaining $\frac{d k - d + 1}{(d - 1)(m k - 1)}$ across five $(d, m, k)$ benchmarks with exact basis incoherence;
+  \item Exact Hadamard-diagonal saturation matrices across $4 \times \{2, 4, 6\}$ and $8 \times 2$ ($|I^*| = 2$), symbolic proof of Hadamard doubly-stochastic $\mathrm{DIO}$ covariance, and exact incoherent-catalyst error floor $\frac{1}{2}$.
+  \end{itemize}
+\end{enumerate}
+
+\subsection*{Scope Boundary and Open Problems}
+
+Theorems~\ref{thm:mio-l1-amp}--\ref{thm:correlated-coherence} hold for finite-dimensional quantum states and CPTP channels without asymptotic i.i.d.\ assumptions; all real-vs.-complex separations in Theorem~\ref{thm:mio-l1-amp}(b) apply to the fixed incoherent reference basis. Four open problems emerge naturally:
+\begin{enumerate}
+\item \textbf{Odd-$d$ $\mathrm{MIO}$-vs.-$\mathrm{DIO}$ $\ell_1$-amplification for $d \ge 7$ and global real $d = 4$ optimality:} Theorem~\ref{thm:mio-l1-amp}(a) proves $M_*^{\mathrm{MIO}}(d) = M_*^{\mathrm{DIO}}(d) = \frac{d - 1}{\sqrt{d}}$ for $d \in \{3, 5\}$ via exact SOS variance bounds; settling whether $M_*^{\mathrm{MIO}}(d) = \frac{d - 1}{\sqrt{d}}$ persists for all odd $d \ge 7$ (where the unconstrained Cauchy--Schwarz variance bound loosens slightly above $\frac{(d - 1)^2}{d}$), and proving globally that $\sqrt{2}$ and $\varphi = \frac{1 + \sqrt{5}}{2}$ are the unconstrained real $\mathrm{DIO}_{\RR}$ and $\mathrm{MIO}_{\RR}$ ceilings over non-involutory contractions in $d = 4$, remain open.
+\item \textbf{Tight universal advantage ratio $(F_{\mathrm{MIO}}(\rho, 2) - \frac{1}{2})/(F_{\mathrm{SIO}}(\rho, 2) - \frac{1}{2})$:} Conference states achieve exact ratio $\sqrt{d - 1}$ (even $d$) and $\frac{d - 1}{\sqrt{d}}$ (odd $d$), matching Theorem~\ref{thm:mio-l1-amp}(a); determining whether this parity law is the global supremum over all $\rho \in \mathcal{D}(\CC^d)$ is an inviting semidefinite-duality problem.
+\item \textbf{Multi-target $\mathrm{SIO}$ distillation dual $F_{\mathrm{SIO}}(\rho, m)$ for $m \ge 3$:} Theorem~\ref{thm:dio-sio-gap}(a) characterizes $F_{\mathrm{SIO}}(\rho, 2)$ exactly via factor-width-$2$ nonnegative weights; extending this dual cleanly to factor-width-$m$ decompositions for $m \ge 3$ remains open.
+\item \textbf{Odd-$k$ and non-Hadamard saturation in correlated coherence catalysis:} Theorem~\ref{thm:correlated-coherence}(a) establishes the universal $4\delta$ Hadamard-pinched floor and saturates it across all even $k = 2m$ and $|I^*| = 2$; characterizing exact saturation for odd $k \ge 3$ and for target states $\tau$ outside unbiased bases remains open.
+\end{enumerate}
+
+\section*{Acknowledgments and AI-Assistance Disclosure}
+
+The author thanks the open-source Lean~4 and SymPy communities for verification tooling. Computational exploration, Lean~4 formalization drafting, zero-float symbolic verification scripting, and manuscript typesetting were assisted by Google Antigravity, with all mathematical statements, proofs, and verification artifacts audited and approved by the author.
+
+\begin{thebibliography}{99}
+
+\bibitem{Aberg2006}
+J.~\AA berg,
+\emph{Quantifying superposition},
+arXiv:quant-ph/0612146 (2006).
+
+\bibitem{Baumgratz2014}
+T.~Baumgratz, M.~Cramer, and M.~B.~Plenio,
+\emph{Quantifying coherence},
+Phys.\ Rev.\ Lett.\ \textbf{113}, 140401 (2014).
+
+\bibitem{Belevitch1950}
+V.~Belevitch,
+\emph{Theorem of $2n$-terminal networks with application to conference telephony},
+Electr.\ Commun.\ \textbf{27}, 231--244 (1950).
+
+\bibitem{Bu2017MaxCoh}
+K.~Bu, U.~Singh, S.-M.~Fei, A.~K.~Pati, and J.~Wu,
+\emph{Maximum relative entropy of coherence: An operational coherence measure},
+Phys.\ Rev.\ Lett.\ \textbf{119}, 150405 (2017).
+
+\bibitem{BuSingh2017}
+K.~Bu, U.~Singh, S.-M.~Fei, A.~K.~Pati, and J.~Wu,
+\emph{Geometric relations between robustness of coherence and $\ell_1$-norm of coherence},
+Phys.\ Rev.\ A \textbf{96}, 042317 (2017).
+
+\bibitem{BuSwati2017}
+K.~Bu and C.~Xiong,
+\emph{A note on cohering power and de-cohering power},
+Quantum Inf.\ Comput.\ \textbf{17}, 1206--1220 (2017).
+
+\bibitem{ChitambarGour2016PRL}
+E.~Chitambar and G.~Gour,
+\emph{Critical examination of incoherent operations and a physically consistent resource theory of quantum coherence},
+Phys.\ Rev.\ Lett.\ \textbf{117}, 030401 (2016).
+
+\bibitem{ChitambarGour2016PRA}
+E.~Chitambar and G.~Gour,
+\emph{Comparison of incoherent operations and measures of coherence},
+Phys.\ Rev.\ A \textbf{94}, 052336 (2016).
+
+\bibitem{ChitambarGour2019}
+E.~Chitambar and G.~Gour,
+\emph{Quantum resource theories},
+Rev.\ Mod.\ Phys.\ \textbf{91}, 025001 (2019).
+
+\bibitem{Fang2018PRL}
+K.~Fang, X.~Wang, L.~Lami, B.~Regula, and G.~Adesso,
+\emph{Probabilistic distillation of quantum coherence},
+Phys.\ Rev.\ Lett.\ \textbf{121}, 070404 (2018).
+
+\bibitem{Lami2019}
+L.~Lami,
+\emph{Completing the grand tour of asymptotic quantum coherence manipulation},
+IEEE Trans.\ Inf.\ Theory \textbf{66}, 2165--2183 (2020).
+
+\bibitem{LamiRegulaAdesso2019}
+L.~Lami, B.~Regula, and G.~Adesso,
+\emph{Generic bound coherence under strictly incoherent operations},
+Phys.\ Rev.\ Lett.\ \textbf{122}, 150402 (2019).
+
+\bibitem{Lipka2024}
+P.~Lipka-Bartosik, H.~Wilming, and N.~H.~Y.~Ng,
+\emph{Catalysis in quantum information theory},
+Rev.\ Mod.\ Phys.\ \textbf{96}, 025005 (2024).
+
+\bibitem{MarvianSpekkens2016}
+I.~Marvian and R.~W.~Spekkens,
+\emph{How to quantify coherence: Distinguishing speakable and unspeakable notions},
+Phys.\ Rev.\ A \textbf{94}, 052324 (2016).
+
+\bibitem{Napoli2016}
+C.~Napoli, T.~R.~Bromley, M.~Cianciaruso, M.~Piani, N.~Johnston, and G.~Adesso,
+\emph{Robustness of coherence: An operational and observable measure of quantum coherence},
+Phys.\ Rev.\ Lett.\ \textbf{116}, 150502 (2016).
+
+\bibitem{Paley1933}
+R.~E.~A.~C.~Paley,
+\emph{On orthogonal matrices},
+J.\ Math.\ Phys.\ \textbf{12}, 311--320 (1933).
+
+\bibitem{Piani2016}
+M.~Piani, M.~Cianciaruso, T.~R.~Bromley, C.~Napoli, N.~Johnston, and G.~Adesso,
+\emph{Robustness of asymmetry and coherence of quantum states},
+Phys.\ Rev.\ A \textbf{93}, 042107 (2016).
+
+\bibitem{Rana2016}
+S.~Rana, P.~Parashar, and M.~Lewenstein,
+\emph{Trace-distance measure of coherence},
+Phys.\ Rev.\ A \textbf{93}, 012110 (2016).
+
+\bibitem{Regula2018}
+B.~Regula, K.~Fang, X.~Wang, and G.~Adesso,
+\emph{One-shot coherence distillation},
+Phys.\ Rev.\ Lett.\ \textbf{121}, 010401 (2018).
+
+\bibitem{Rubboli2022}
+R.~Rubboli and M.~Tomamichel,
+\emph{Fundamental limits on correlated catalytic state conversions},
+Phys.\ Rev.\ Lett.\ \textbf{129}, 120506 (2022).
+
+\bibitem{Streltsov2017}
+A.~Streltsov, G.~Adesso, and M.~B.~Plenio,
+\emph{Colloquium: Quantum coherence as a resource},
+Rev.\ Mod.\ Phys.\ \textbf{89}, 041003 (2017).
+
+\bibitem{WinterYang2016}
+A.~Winter and D.~Yang,
+\emph{Operational resource theory of coherence},
+Phys.\ Rev.\ Lett.\ \textbf{116}, 120404 (2016).
+
+\bibitem{Yadin2016}
+B.~Yadin, J.~Ma, D.~Girolami, M.~Gu, and V.~Vedral,
+\emph{Quantum processes which do not use coherence},
+Phys.\ Rev.\ X \textbf{6}, 041028 (2016).
+
+\bibitem{Zhu2017}
+H.~Zhu, Z.~Ma, Z.~Cao, S.-M.~Fei, and V.~Vedral,
+\emph{Operational one-to-one mapping between coherence and entanglement measures},
+Phys.\ Rev.\ A \textbf{96}, 032316 (2017).
+
+\end{thebibliography}
+
+\end{document}

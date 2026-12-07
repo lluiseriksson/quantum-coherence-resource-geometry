@@ -1,0 +1,35 @@
+name: Verify Lean 4 & Exact Symbolic Suite
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install SymPy and pytest
+        run: pip install sympy pytest
+      - name: Run zero-float exact SymPy verification & AST audit
+        run: |
+          pytest -v tests/test_quantum_coherence_geometry.py
+          python scripts/verify_quantum_coherence_geometry.py
+      - name: Install elan & Lean 4.36.0
+        run: |
+          curl https://elan.lean-lang.org/elan-init.sh -sSf | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+      - name: Build Lean 4.36.0 formalization & audit all 26 axioms
+        working-directory: lean
+        run: |
+          lake build QuantumCoherenceGeometry
+          lean -DwarningAsError=true QuantumCoherenceGeometry.lean
+          lake env lean AuditAxioms.lean | tee axioms.log
+          test "$(grep -c 'depends on axioms:' axioms.log)" -eq 26
+          ! grep -E 'sorryAx|error:|warning:' axioms.log

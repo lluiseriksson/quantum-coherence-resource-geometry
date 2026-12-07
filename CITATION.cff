@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you cite this work, please use the metadata below."
+type: software
+title: "Exact Quantum Coherence Resource-Theory Geometry: Conference-Matrix MIO/DIO l1-Amplification Laws, Real-vs.-Complex Separations, 1-vs.-0 DIO/SIO Distillation Gaps, Robustness Ceilings, and Correlated Coherence-Catalysis Floors"
+authors:
+  - family-names: "Eriksson"
+    given-names: "Lluis"
+    affiliation: "Independent Researcher, Östersund, Sweden"
+    email: "editor@airr.science"
+date-released: 2026-12-07
+version: "v1.0.0"
+repository-code: "https://github.com/lluiseriksson/quantum-coherence-resource-geometry"
+license: MIT
