@@ -26,7 +26,7 @@ def test_theorem_2_1_mio_dio_l1_amplification_and_real_complex() -> None:
 
 def test_theorem_3_1_coherence_measures_and_extremal_families() -> None:
     res = verify_theorem_3_1_coherence_measures_and_extremal_families()
-    assert "rho_perp_saturation" in res and "isotropic_kink" in res
+    assert "rho_perp_saturation" in res and "isotropic_kink" in res and "conference_chain" in res
 
 
 def test_theorem_4_1_dio_vs_sio_distillation_gap() -> None:
