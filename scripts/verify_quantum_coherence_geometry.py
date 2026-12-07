@@ -220,6 +220,7 @@ def verify_theorem_2_1_mio_dio_l1_amplification_and_real_complex() -> Dict[str, 
         t = tuple(S)
         assert (t in bal_orbit) or (t in s4_orbit)
         total_checked += 1
+    assert len(bal_orbit) == 16 and len(s4_orbit) == 48 and bal_orbit.isdisjoint(s4_orbit)
     assert total_checked == 64
 
     # (b) Global MIO_R certificate |S4| = A_+ + A_- with constant diagonal phi:

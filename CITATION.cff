@@ -8,6 +8,6 @@ authors:
     affiliation: "Independent Researcher, Östersund, Sweden"
     email: "editor@airr.science"
 date-released: 2026-12-07
-version: "v1.0.1"
+version: "v1.0.2"
 repository-code: "https://github.com/lluiseriksson/quantum-coherence-resource-geometry"
 license: MIT

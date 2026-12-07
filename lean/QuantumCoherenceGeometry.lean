@@ -61,7 +61,7 @@ theorem dio_odd_d_parity_ceiling_core (d Z S : Int)
 /-- Theorem 3 (Thm 2.1a): Exact SOS negative-discriminant certificate proving
     the d = 3 MIO odd-parity ceiling 2/sqrt(3) for ALL m in Delta_3 and ALL t >= 0:
     32*(72*x^2 - 15*x*z + 2*z^2) = (48*x - 5*z)^2 + 39*z^2 > 0 for all z > 0
-    (discriminant = -351 < 0), ensuring F(x, t^2/(9*x), t) <= 4/3 identically. -/
+    (discriminant = -351 < 0), ensuring F(x, t) <= 4/3 identically. -/
 theorem mio_d3_variance_negative_discriminant (x z : Int) (hz : 0 < z) :
     32 * (72 * (x * x) - 15 * x * z + 2 * (z * z))
       = (48 * x - 5 * z) * (48 * x - 5 * z) + 39 * (z * z) ∧
@@ -75,7 +75,7 @@ theorem mio_d3_variance_negative_discriminant (x z : Int) (hz : 0 < z) :
 /-- Theorem 4 (Thm 2.1a): Exact SOS negative-discriminant certificate proving
     the d = 5 MIO odd-parity ceiling 4/sqrt(5) for ALL m in Delta_5 and ALL t >= 0:
     96*(600*x^2 - 85*x*z + 4*z^2) = (240*x - 17*z)^2 + 95*z^2 > 0 for all z > 0
-    (discriminant = -2375 < 0), ensuring F(x, t^2/(25*x), t) <= 16/5 identically. -/
+    (discriminant = -2375 < 0), ensuring F(x, t) <= 16/5 identically. -/
 theorem mio_d5_variance_negative_discriminant (x z : Int) (hz : 0 < z) :
     96 * (600 * (x * x) - 85 * x * z + 4 * (z * z))
       = (240 * x - 17 * z) * (240 * x - 17 * z) + 95 * (z * z) ∧
@@ -289,7 +289,7 @@ theorem conference_state_2x2_principal_det_strict_pos (d : Int) (hd : 3 ≤ d) :
     (Z - 2*g1)^2 * (d1 - 1) = Z^2 = (Z - 2*g2)^2 * (d2 - 1), proves strictly
     g1 < g2 (monotone ascent toward the maximal gap 1/2). -/
 theorem dio_vs_sio_distillation_gap_monotone_ascent (d1 d2 Z g1 g2 : Int)
-    (hd1 : 4 ≤ d1) (hlt : d1 < d2) (hZ : 0 < Z)
+    (hd1 : 4 ≤ d1) (hlt : d1 < d2)
     (hp1 : 0 < Z - 2 * g1) (hp2 : 0 < Z - 2 * g2)
     (heq1 : (Z - 2 * g1) * (Z - 2 * g1) * (d1 - 1) = Z * Z)
     (heq2 : (Z - 2 * g2) * (Z - 2 * g2) * (d2 - 1) = Z * Z) :
@@ -314,7 +314,6 @@ theorem dio_vs_sio_distillation_gap_monotone_ascent (d1 d2 Z g1 g2 : Int)
           = ((Z - 2 * g2) * (Z - 2 * g2) - (Z - 2 * g1) * (Z - 2 * g1)) * (d1 - 1)
             + (Z - 2 * g2) * (Z - 2 * g2) * (d2 - d1) := by grind
       omega
-    have hzz : 0 < Z * Z := mul_pos_int hZ hZ
     omega
 
 /-- Theorem 16 (Thm 4.1b): Quantified strict odd-below-even parity separation
